@@ -4,7 +4,8 @@
 #
 # One wd-foundation run reads about 3,900 entry pages (one host, 5 s apart),
 # so a first build of ~9,400 entries, or a month with many new entries, needs
-# several runs. After each completed wd-foundation run this job reads the
+# several runs. Every hour this job looks at the latest wd-foundation run and,
+# if it completed successfully and nothing is queued or running, reads the
 # published file and starts another `mlit-tagengo` run only when:
 #   - the file on HF was written by that run (fetched_at after it started),
 #     so a failed upload cannot loop;
@@ -12,18 +13,26 @@
 #   - that run read at least one entry, so entries that always fail cannot loop.
 #
 # When that run completed the build (no entries pending), it starts the
-# `official-text-places` leg; when a run wrote a new places file, it starts
-# the `wikidata-images` leg so the new spots get their pictures.
+# `official-text-places` leg; when a dispatched run wrote a new places file,
+# it starts the `wikidata-images` leg so the new spots get their pictures.
 #
-# Concurrency: the dispatched run queues in the `wd-foundation` group.
+# Every decision compares a published file with the latest run, so a tick
+# that finds nothing new does nothing, and the next tick repeats that.
+#
+# Why a schedule and not `workflow_run`: GitHub does not raise
+# `workflow_run` for a run that this job itself dispatched with
+# GITHUB_TOKEN, so a chain built on it stops after one hop.
 
 name: mlit-tagengo-continue
 
 on:
-  workflow_run:
-    workflows: ["wd-foundation"]
-    types: [completed]
-    branches: [main]
+  schedule:
+    - cron: "23 * * * *"
+  workflow_dispatch:
+
+concurrency:
+  group: mlit-tagengo-continue
+  cancel-in-progress: false
 
 permissions:
   actions: write
@@ -31,14 +40,27 @@ permissions:
 
 jobs:
   continue:
-    if: github.event.workflow_run.conclusion == 'success'
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
+      - name: Find the latest wd-foundation run
+        id: last
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          # A queued or running run is "not completed", so this waits for it.
+          gh run list --repo "${{ github.repository }}" --workflow wd-foundation.yml \
+            --branch main --limit 1 --json status,conclusion,event,startedAt \
+            --jq '.[0] // {} | "ok=\(.status == "completed" and .conclusion == "success")",
+                  "started_at=\(.startedAt // "")", "event=\(.event // "")"' \
+            | tee -a "$GITHUB_OUTPUT"
+
       - name: Decide whether entries are pending
         id: check
+        if: steps.last.outputs.ok == 'true'
         env:
-          RUN_STARTED_AT: ${{ github.event.workflow_run.run_started_at }}
+          RUN_STARTED_AT: ${{ steps.last.outputs.started_at }}
         run: |
           set -euo pipefail
           url="https://huggingface.co/datasets/open-travel/japan-travel-mcp-data/resolve/main/official_texts/mlit_tagengo.json"
@@ -94,7 +116,7 @@ jobs:
 
       - name: Fetch images for newly resolved places
         # The monthly scheduled run already includes the images leg.
-        if: steps.check.outputs.images == 'true' && github.event.workflow_run.event == 'workflow_dispatch'
+        if: steps.check.outputs.images == 'true' && steps.last.outputs.event == 'workflow_dispatch'
         env:
           GH_TOKEN: ${{ github.token }}
         run: gh workflow run wd-foundation.yml --repo "${{ github.repository }}" -f legs=wikidata-images
