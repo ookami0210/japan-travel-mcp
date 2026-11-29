@@ -1,0 +1,42 @@
+{
+  "run_type": "daily",
+  "municipalities_processed": 51,
+  "municipalities_completed": 43,
+  "municipalities_in_progress": 8,
+  "municipalities_truncated_at_cap": 0,
+  "crawl_checkpoints_open": 7,
+  "candidates_considered": 1932,
+  "time_budget_min": 165,
+  "prefectures_touched": [
+    "43",
+    "23",
+    "22",
+    "20",
+    "25",
+    "24",
+    "27",
+    "01",
+    "26",
+    "21",
+    "41",
+    "12",
+    "15",
+    "13",
+    "17",
+    "14",
+    "39"
+  ],
+  "total_spots": 6278,
+  "total_errors": 793,
+  "started_at": "2026-11-28T22:34:59.237Z",
+  "finished_at": "2026-11-29T01:20:10.607Z",
+  "elapsed_seconds": 9911,
+  "aborted": false,
+  "abort_reason": null,
+  "http": {
+    "success": 16524,
+    "fivexx": 0,
+    "fourxx": 496,
+    "network_errors": 64
+  }
+}
