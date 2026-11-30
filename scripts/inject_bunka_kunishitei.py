@@ -14,6 +14,12 @@ Two paths, mirroring inject_temple_lodgings.py:
      `source_anchor="bunka_kunishitei"` so the runtime can surface them
      distinctly.
 
+Ids of added entries: the database numbers entries per designation type, so
+an entry number alone can name two properties (issue #82). A new entry gets
+`BUNKA-<register_sub_id>-<entry_id>`. An entry whose detail page already has
+an id in the master or the prefecture files keeps it, unless another page
+shares that id (see src/lib/bunka_ids.ts, which merge_wikidata.ts applies).
+
 The mapping `register_sub_id` → Wikidata heritage QID follows the well
 known correspondences (国宝 = Q11579194, 重要文化財 = Q1188622, 史跡 =
 Q30834580 etc.). Where a single register_sub_id lumps multiple
@@ -23,6 +29,7 @@ from __future__ import annotations
 
 import json
 import math
+import re
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parent.parent
@@ -102,6 +109,24 @@ def name_first_char(name: str | None) -> str:
     return stripped[0] if stripped else ""
 
 
+BUNKA_ID_RE = re.compile(r"^BUNKA-\d+(-\d+)?$")
+
+
+def existing_bunka_ids(rows: list[dict]) -> dict[str, str]:
+    """Detail URL -> the id it already has, when no other page shares that id."""
+    urls_by_id: dict[str, set[str]] = {}
+    for r in rows:
+        qid, url = r.get("qid") or "", r.get("wikidata_url") or ""
+        if BUNKA_ID_RE.match(qid) and url:
+            urls_by_id.setdefault(qid, set()).add(url)
+    return {next(iter(urls)): qid for qid, urls in urls_by_id.items() if len(urls) == 1}
+
+
+def bunka_id(rec: dict, known: dict[str, str]) -> str:
+    url = rec.get("source_url") or ""
+    return known.get(url) or f"BUNKA-{rec['register_sub_id']}-{rec['entry_id']}"
+
+
 def main() -> None:
     print(f"loading {MASTER}")
     master = json.loads(MASTER.read_text(encoding="utf-8"))
@@ -115,6 +140,14 @@ def main() -> None:
     if not records:
         print("no kunishitei records — nothing to inject. Run the fetcher first.")
         return
+
+    file_rows: list[dict] = []
+    for path in sorted(PREFS.glob("*.json")):
+        try:
+            file_rows.extend(json.loads(path.read_text(encoding="utf-8")).get("wikidata_attractions") or [])
+        except (OSError, ValueError):
+            continue
+    known_ids = existing_bunka_ids(attractions + file_rows)
 
     # Build a quick coord index for master entries: bucket by 0.01° tile.
     coord_index: dict[tuple[int, int], list[dict]] = {}
@@ -187,7 +220,7 @@ def main() -> None:
             # while the synthetic prefix marks it as bunka-only.
             pref_code = PREF_NAME_TO_CODE.get(rec.get("prefecture_jp") or "", None)
             new_entry = {
-                "qid": f"BUNKA-{rec['entry_id']}",
+                "qid": bunka_id(rec, known_ids),
                 "wikidata_url": rec.get("source_url"),
                 "name_ja": rec.get("name_ja"),
                 "name_en": None,

@@ -99,6 +99,16 @@ verified feasibility), the dataset makes these guarantees:
 - **Additive fields.** Field changes are additive and backward-compatible. New
   fields may appear; existing field meanings do not change without a
   `schema_version` bump in `metadata.json`.
+- **Id corrections.** An id that turns out to name more than one entity is
+  not a stable key, so it is replaced, and the replacement is recorded here.
+  Each replaced row keeps its old id in `legacy_qid`, and a spot lookup by
+  the old id answers with `replaced_by`, the ids of the entities it named.
+  - 2026-12: 文化庁 rows (`source_anchor: "bunka_kunishitei"`). The database
+    numbers entries per designation type, so `BUNKA-<entry>` could name two
+    properties (for example `BUNKA-721`: 大森貝塚 in Tokyo and a house in
+    Toyama). Those rows, about 3,800 of 17,500, are now
+    `BUNKA-<type>-<entry>`. Ids that named one property are unchanged, and
+    new rows get the two-part form.
 - **Reproducible pinning.** For reproducibility, pin to a Hugging Face dataset
   commit revision (`snapshot_download(revision=<sha>)`). That revision is the
   immutable version of the snapshot you verified against. `metadata.json`

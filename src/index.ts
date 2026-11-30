@@ -70,6 +70,7 @@ import {
   type OfficialText,
 } from "./lib/official_texts.js";
 import { loadOfficialTextPlaces, mergeOfficialTextPlaces } from "./lib/official_text_places.js";
+import { replacedBunkaIds } from "./lib/bunka_ids.js";
 import { ensureHeapHeadroom } from "./lib/heap_guard.js";
 import {
   loadFoodLayer,
@@ -170,6 +171,8 @@ interface MunicipalityBlock {
 
 interface WikidataAttraction {
   qid: string;
+  /** A 文化庁 row's old id, when that id named more than one property (issue #82). */
+  legacy_qid?: string | null;
   wikidata_url: string;
   name_ja: string | null;
   name_en: string | null;
@@ -7045,6 +7048,19 @@ async function findSpot(spotId: string): Promise<SpotLocation | null> {
   return null;
 }
 
+/**
+ * An old 文化庁 id that named more than one property no longer matches a
+ * spot; these are the ids of the properties it named (issue #82).
+ */
+async function replacedSpotIds(spotId: string | undefined): Promise<{ replaced_by: string[]; hint: string } | null> {
+  if (!spotId) return null;
+  const prefs = await loadAllPrefectures();
+  const ids = replacedBunkaIds(prefs.flatMap((p) => p.wikidata_attractions ?? []), spotId);
+  return ids.length > 0
+    ? { replaced_by: ids, hint: "This id named more than one property and was replaced. Use one of replaced_by." }
+    : null;
+}
+
 async function getTransport(args: {
   spot_id?: string;
   prefecture?: string;
@@ -7519,6 +7535,7 @@ async function getTransport(args: {
       error: "spot_not_found",
       spot_id: args.spot_id,
       hint: "Use search_area or get_spots to obtain a valid spot_id.",
+      ...(await replacedSpotIds(args.spot_id)),
       disclaimer: DISCLAIMER,
     };
   }
@@ -12852,6 +12869,7 @@ async function getMultilingual(args: {
     error: "not_found",
     spot_id: args.spot_id,
     hint: "Use search_area or get_spots first to obtain a valid spot_id.",
+    ...(await replacedSpotIds(args.spot_id)),
     disclaimer: DISCLAIMER,
   };
 }
