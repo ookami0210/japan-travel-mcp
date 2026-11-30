@@ -27,7 +27,7 @@ describe("bunkaDetail", () => {
 
 describe("planBunkaIdRenames", () => {
   it("renames only an id that names more than one property", () => {
-    const rows = [
+    const rows: BunkaRow[] = [
       row("BUNKA-721", "401", "721", "13"),
       row("BUNKA-721", "101", "721", "16"),
       row("BUNKA-5", "102", "5"),
