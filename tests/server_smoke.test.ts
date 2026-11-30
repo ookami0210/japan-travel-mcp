@@ -371,6 +371,16 @@ describe("buildServer() — MCP integration smoke", () => {
     await callToolOk("get_multilingual", { spot_id: "Q-NOT-A-REAL-QID" });
   });
 
+  it("an old 文化庁 id that named two properties points to its replacement", async () => {
+    const json = await callToolOk("get_multilingual", { spot_id: "BUNKA-90721" });
+    expect(json.error).toBe("not_found");
+    expect(json.replaced_by).toEqual(["BUNKA-401-90721"]);
+    const transport = await callToolOk("get_transport", { spot_id: "BUNKA-90721" });
+    expect(transport.replaced_by).toEqual(["BUNKA-401-90721"]);
+    const found = await callToolOk("get_multilingual", { spot_id: "BUNKA-401-90721" });
+    expect(found.spot_id).toBe("BUNKA-401-90721");
+  });
+
   it("get_description with a missing qid returns the validation error", async () => {
     const json = await callToolOk("get_description", { qid: "" });
     expect(json.error as string).toMatch(/qid required/i);
