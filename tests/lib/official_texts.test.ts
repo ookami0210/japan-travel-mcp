@@ -6,6 +6,7 @@ import {
   officialTextsByEntity,
   officialTextsFor,
   parseTagengoFile,
+  titleFallbackNames,
   titleNames,
   type MatchableEntity,
   type MlitTagengoRecord,
@@ -116,6 +117,28 @@ describe("titleNames markers", () => {
     expect(titleNames("No.19 ユートピア・ゲレンデ")).toContain("ユートピアゲレンデ");
     expect(titleNames("紅葉台全体概要")).toContain("紅葉台");
     expect(titleNames("タイトル：弁天岳")).toContain("弁天岳");
+  });
+});
+
+describe("titles that print the name twice or add a part", () => {
+  it("reads a name printed twice as the name", () => {
+    expect(titleNames("摩周湖摩周湖")).toContain("摩周湖");
+    expect(titleNames("雄島 雄島")).toContain("雄島");
+  });
+
+  it("offers the first word of '<place> <part>' only as a fallback", () => {
+    expect(titleFallbackNames("摩周湖第一展望台 展望台")).toEqual(["摩周湖第一展望台"]);
+    expect(titleFallbackNames("硫黄山")).toEqual([]);
+    expect(titleNames("毛越寺 本堂")).not.toContain("毛越寺");
+  });
+
+  it("links by the fallback only when no full form names a spot", () => {
+    const part = rec({ entry_id: "R6-00010", title_ja: "毛越寺 本堂", texts: { en: { title: "Main Hall", body: "x" } } });
+    const whole = rec({ entry_id: "R6-00011", title_ja: "毛越寺 本堂", texts: { en: { title: "Main Hall", body: "x" } } });
+    const temple = { key: "wd:Q1", prefecture_code: "01", names: ["毛越寺"] };
+    expect(matchOfficialTexts([part], [temple]).get("R6-00010")).toBe("wd:Q1");
+    const hall = { key: "wd:Q2", prefecture_code: "01", names: ["毛越寺本堂"] };
+    expect(matchOfficialTexts([whole], [temple, hall]).get("R6-00011")).toBe("wd:Q2");
   });
 });
 
