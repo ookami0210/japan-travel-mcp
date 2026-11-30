@@ -188,6 +188,11 @@ export function titleForms(title: string | null | undefined): string[] {
     const last = parts[parts.length - 1].replace(/^\s*[\d０-９]+[\s.．、]*/, "").trim();
     if (last) forms.push(last);
   }
+  // "摩周湖摩周湖" / "雄島 雄島": a name printed twice names the place once.
+  const compact = base.replace(/\s+/g, "");
+  if (compact.length >= 4 && compact.length % 2 === 0 && compact.slice(0, compact.length / 2) === compact.slice(compact.length / 2)) {
+    forms.push(compact.slice(0, compact.length / 2));
+  }
   for (const raw of forms) {
     const f = raw.replace(OVERVIEW_SUFFIX_RE, "").trim() || raw;
     add(f);
@@ -205,6 +210,19 @@ export function titleNames(title: string | null | undefined): string[] {
   return [...out];
 }
 
+/**
+ * Looser names, tried only after every titleNames form of the entry missed:
+ * a title of the form "<place> <part of it>" ("摩周湖第一展望台 展望台",
+ * "硫黄山 駐車場からの入り口") is about the place its first word names.
+ */
+export function titleFallbackNames(title: string | null | undefined): string[] {
+  if (!title) return [];
+  const base = title.normalize("NFKC").replace(SECTION_SUFFIX_RE, "").replace(LEADING_MARK_RE, "").trim();
+  const words = base.split(/\s+/);
+  if (words.length < 2) return [];
+  return titleNames(words[0]).filter((n) => !titleNames(title).includes(n));
+}
+
 export interface MatchableEntity {
   key: string;
   prefecture_code: string;
@@ -215,7 +233,7 @@ export interface MatchableEntity {
 
 /**
  * entry_id -> entity key, for entries whose title names exactly one spot in
- * the entry's prefectures. Wikidata entities are tried before municipal
+ * the entry's prefectures (titleNames, then titleFallbackNames). Wikidata entities are tried before municipal
  * spots; when several spots share the name, the entry's address picks the
  * one in its municipality, and an entry that is still ambiguous stays
  * unlinked.
@@ -239,7 +257,13 @@ export function matchOfficialTexts(
   }
   const out = new Map<string, string>();
   for (const r of records) {
-    const names = [...titleNames(r.title_ja), ...titleNames(r.texts.ja?.title), ...titleNames(r.texts.en?.title)];
+    const names = [
+      ...titleNames(r.title_ja),
+      ...titleNames(r.texts.ja?.title),
+      ...titleNames(r.texts.en?.title),
+      ...titleFallbackNames(r.title_ja),
+      ...titleFallbackNames(r.texts.ja?.title),
+    ];
     let chosen: string | null = null;
     for (const n of names) {
       const hits = new Map<string, MatchableEntity>();

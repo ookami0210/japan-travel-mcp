@@ -83,6 +83,23 @@ const SLUG_TO_FIXTURE: Record<string, PrefectureFixture> = {
         admin_name: null,
         types: [],
       },
+      {
+        // A 文化庁 row whose old id named two properties (issue #82).
+        qid: "BUNKA-401-90721",
+        legacy_qid: "BUNKA-90721",
+        wikidata_url: "https://kunishitei.bunka.go.jp/heritage/detail/401/90721",
+        name_ja: "テスト史跡",
+        name_en: null,
+        name_zh: null,
+        name_ko: null,
+        description_en: null,
+        coordinates: { lat: 35.52, lng: 134.22 },
+        prefecture_code: "31",
+        admin_code: null,
+        admin_name: null,
+        types: [],
+        source_anchor: "bunka_kunishitei",
+      },
     ],
     municipalities: [
       {

@@ -25,6 +25,7 @@
 
 import { readFile, writeFile } from "node:fs/promises";
 import { fileURLToPath, pathToFileURL } from "node:url";
+import { applyBunkaIdRenames, planBunkaIdRenames } from "../src/lib/bunka_ids.js";
 import { PREFECTURE_SLUGS } from "./lib/prefectures.js";
 import { notify } from "./lib/slack.js";
 
@@ -122,25 +123,47 @@ async function main(): Promise<void> {
     byPref.get(code)!.push(a);
   }
 
-  let updated = 0;
-  let unchanged = 0;
-  const refused: string[] = [];
-  for (const [code, attractions] of byPref) {
+  const files = new Map<string, { slug: string; path: URL; pref: Record<string, unknown> }>();
+  for (const code of byPref.keys()) {
     const slug = PREFECTURE_SLUGS[code];
     if (!slug) continue;
     const path = new URL(`${slug}.json`, PREF_DIR);
-    let pref: Record<string, unknown>;
     try {
-      pref = JSON.parse(await readFile(fileURLToPath(path), "utf8")) as Record<
-        string,
-        unknown
-      >;
+      const pref = JSON.parse(await readFile(fileURLToPath(path), "utf8")) as Record<string, unknown>;
+      files.set(code, { slug, path, pref });
     } catch {
       console.error(
         `[merge_wikidata] ${slug}: skipping (no prefecture file yet)`,
       );
-      continue;
     }
+  }
+
+  // One 文化庁 id named two properties (issue #82): give those rows their
+  // two-part id in the master and in every file before merging, so both
+  // sides agree on it.
+  const fileRows = [...files.values()].flatMap(
+    (f) => (f.pref.wikidata_attractions as WikidataAttraction[] | undefined) ?? [],
+  );
+  const plan = planBunkaIdRenames([...wdRaw.attractions, ...fileRows]);
+  // A file renamed in place compares equal to its merge, so it is written anyway.
+  const renamedFiles = new Set<string>();
+  if (plan.size > 0) {
+    let renamed = applyBunkaIdRenames(wdRaw.attractions, plan);
+    for (const [code, f] of files) {
+      const n = applyBunkaIdRenames((f.pref.wikidata_attractions as WikidataAttraction[] | undefined) ?? [], plan);
+      if (n > 0) renamedFiles.add(code);
+      renamed += n;
+    }
+    console.error(`[merge_wikidata] gave ${renamed} 文化庁 rows a two-part id (issue #82)`);
+  }
+
+  let updated = 0;
+  let unchanged = 0;
+  const refused: string[] = [];
+  for (const [code, attractions] of byPref) {
+    const file = files.get(code);
+    if (!file) continue;
+    const { slug, path, pref } = file;
 
     const current = (pref.wikidata_attractions as WikidataAttraction[] | undefined) ?? [];
     const merged = mergePrefecture(current, attractions, { allowShrink });
@@ -151,7 +174,7 @@ async function main(): Promise<void> {
       refused.push(`${slug} (${current.length} → master ${attractions.length})`);
       continue;
     }
-    if (!merged.changed) {
+    if (!merged.changed && !renamedFiles.has(code)) {
       unchanged += 1;
       continue;
     }
