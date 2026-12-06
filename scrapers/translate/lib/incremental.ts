@@ -37,6 +37,21 @@ export function hashSource(fields: Record<string, unknown>): string {
   return createHash("sha256").update(stableStringify(fields)).digest("hex").slice(0, 16);
 }
 
+/**
+ * A hash may carry a scheme prefix (`v2:abcd...`). A stored hash written under
+ * another scheme is treated like a missing one: the row is kept and only its
+ * hash is restamped, so changing what the hash covers costs no API calls.
+ */
+function hashScheme(hash: string): string {
+  const i = hash.indexOf(":");
+  return i < 0 ? "" : hash.slice(0, i);
+}
+
+/** True when the stored hash is absent or was written under another scheme. */
+export function needsRestamp(stored: string | undefined, current: string): boolean {
+  return stored === undefined || hashScheme(stored) !== hashScheme(current);
+}
+
 /** Minimal shape of a previously-written translation row we care about here. */
 export interface ExistingRow {
   qid: string;
@@ -51,8 +66,9 @@ export interface ExistingRow {
  *
  * - New entity (no prior row) → translate.
  * - Prior row missing any required language → translate (repair).
- * - Prior row complete but with no stored hash (legacy) → DO NOT translate;
- *   the caller backfills the hash without spending API budget.
+ * - Prior row complete but with no stored hash, or one from another hash
+ *   scheme (legacy) → DO NOT translate; the caller backfills the hash
+ *   without spending API budget.
  * - Prior row complete with a stored hash → translate only if it changed.
  */
 export function isStale(
@@ -65,7 +81,7 @@ export function isStale(
   for (const lang of requiredLangs) {
     if (!have[lang]) return true;
   }
-  if (existing.source_hash === undefined) return false; // legacy-complete: backfill only
+  if (needsRestamp(existing.source_hash, currentHash)) return false; // legacy-complete: backfill only
   return existing.source_hash !== currentHash;
 }
 
@@ -91,8 +107,9 @@ export function mergeRows<T extends { qid: string; source_hash?: string }>(
     byQid.set(row.qid, row);
   }
   for (const [qid, row] of byQid) {
-    if (row.source_hash === undefined && hashByQid.has(qid)) {
-      row.source_hash = hashByQid.get(qid);
+    const current = hashByQid.get(qid);
+    if (current !== undefined && needsRestamp(row.source_hash, current)) {
+      row.source_hash = current;
     }
   }
   return Array.from(byQid.values()).sort((a, b) => a.qid.localeCompare(b.qid));

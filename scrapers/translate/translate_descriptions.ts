@@ -122,13 +122,13 @@ async function loadNames(): Promise<NameRecord[]> {
     .map((line) => JSON.parse(line) as NameRecord);
 }
 
-async function loadAttractions(): Promise<Map<string, Attraction>> {
+async function loadAttractions(): Promise<{ byQid: Map<string, Attraction>; orderIndependent: boolean }> {
   const raw = JSON.parse(
     await readFile(fileURLToPath(ATTRACTIONS_PATH), "utf8"),
-  ) as { attractions: Attraction[] };
-  const map = new Map<string, Attraction>();
-  for (const a of raw.attractions) map.set(a.qid, a);
-  return map;
+  ) as { attractions: Attraction[]; source?: { order_independent?: boolean } };
+  const byQid = new Map<string, Attraction>();
+  for (const a of raw.attractions) byQid.set(a.qid, a);
+  return { byQid, orderIndependent: raw.source?.order_independent === true };
 }
 
 async function loadGlossaries(): Promise<string> {
@@ -188,20 +188,46 @@ interface ToWrite {
   existing_description_en: string | null;
 }
 
+/** Coordinates as the prompt shows them (4 decimals, about 10 m). */
+function promptCoordinates(c: { lat: number; lng: number } | null): string | null {
+  return c ? `${c.lat.toFixed(4)}, ${c.lng.toFixed(4)}` : null;
+}
+
+/** Types as the prompt shows them: sorted, so row order never matters. */
+function promptTypes(types: string[]): string[] {
+  return [...types].sort();
+}
+
 /**
  * Fingerprint of the source fields that determine an entity's descriptions.
  * Mirrors exactly what `buildBatchRequest` feeds the model, so the hash
  * changes only when the generated output would actually change.
+ *
+ * The `v2:` scheme hashes types sorted and coordinates at prompt precision,
+ * and is used only on a master whose fetcher picks multi-valued fields
+ * independently of row order. Rows stamped under the earlier scheme are then
+ * restamped, not re-translated. On an older master the earlier hash is kept,
+ * so a restamp never happens against values that are still moving.
  */
-function descriptionSourceHash(item: ToWrite): string {
-  return hashSource({
+function descriptionSourceHash(item: ToWrite, v2: boolean): string {
+  if (!v2) {
+    return hashSource({
+      names: item.names,
+      prefecture_code: item.prefecture_code,
+      admin_name: item.admin_name,
+      types: item.types,
+      coordinates: item.coordinates,
+      existing_description_en: item.existing_description_en,
+    });
+  }
+  return `v2:${hashSource({
     names: item.names,
     prefecture_code: item.prefecture_code,
     admin_name: item.admin_name,
-    types: item.types,
-    coordinates: item.coordinates,
+    types: promptTypes(item.types),
+    coordinates: promptCoordinates(item.coordinates),
     existing_description_en: item.existing_description_en,
-  });
+  })}`;
 }
 
 /** A row as persisted in descriptions_complete.jsonl. */
@@ -272,10 +298,8 @@ function buildBatchRequest(
     .filter(([, v]) => v)
     .map(([lang, name]) => `  ${lang}: ${name}`)
     .join("\n");
-  const coordStr = item.coordinates
-    ? `${item.coordinates.lat.toFixed(4)}, ${item.coordinates.lng.toFixed(4)}`
-    : "(unknown)";
-  const typesStr = item.types.length > 0 ? item.types.join(", ") : "(unknown)";
+  const coordStr = promptCoordinates(item.coordinates) ?? "(unknown)";
+  const typesStr = item.types.length > 0 ? promptTypes(item.types).join(", ") : "(unknown)";
   const adminStr = item.admin_name ?? "(unknown)";
   const wpDescStr = item.existing_description_en
     ? `Wikidata short description: ${item.existing_description_en}`
@@ -575,14 +599,15 @@ async function main(): Promise<void> {
   }
 
   const names = await loadNames();
-  const attractions = await loadAttractions();
+  const { byQid: attractions, orderIndependent } = await loadAttractions();
   const items = selectForWriting(names, attractions);
 
   // Incremental selection: translate only entities that are new or whose
   // source content changed since the stored translation. FULL_RETRANSLATE=1
   // forces the whole corpus (rarely needed — e.g. a prompt/glossary overhaul).
   const existing = await loadExistingDescriptions();
-  const hashByQid = new Map(items.map((it) => [it.qid, descriptionSourceHash(it)]));
+  const hashByQid = new Map(items.map((it) => [it.qid, descriptionSourceHash(it, orderIndependent)]));
+  process.stderr.write(`[descriptions] hash scheme: ${orderIndependent ? "v2" : "v1 (master predates order-independent fields)"}\n`);
   const forceFull = process.env.FULL_RETRANSLATE === "1";
   const stale = forceFull
     ? items

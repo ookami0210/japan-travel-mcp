@@ -113,3 +113,14 @@ describe("mergeRows", () => {
     expect(merged.map((r) => r.qid)).toEqual(["Q1", "Q3"]);
   });
 });
+
+describe("hash schemes", () => {
+  it("restamps a hash from another scheme instead of re-translating", () => {
+    expect(isStale("v2:aaa", row("Q1", ["en", "ja", "zh"], "bbb"), LANGS)).toBe(false);
+    expect(isStale("v2:aaa", row("Q1", ["en", "ja", "zh"], "v2:bbb"), LANGS)).toBe(true);
+    expect(isStale("v2:aaa", row("Q1", ["en"], "bbb"), LANGS)).toBe(true);
+    const existing = new Map([["Q1", row("Q1", ["en", "ja", "zh"], "bbb")], ["Q2", row("Q2", ["en", "ja", "zh"], "v2:ccc")]]);
+    const merged = mergeRows(existing, [], new Map([["Q1", "v2:aaa"], ["Q2", "v2:ddd"]]));
+    expect(merged.map((r) => r.source_hash)).toEqual(["v2:aaa", "v2:ccc"]);
+  });
+});
