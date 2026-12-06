@@ -42,6 +42,7 @@ import { existsSync } from "node:fs";
 import { dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 import { ATTRACTION_TYPE_QIDS } from "../lib/wikidata_attraction_types.js";
+import { preferAdminCode, preferCoordinate, preferString } from "../lib/wikidata_pick.js";
 
 const SPARQL_ENDPOINT = "https://query.wikidata.org/sparql";
 const USER_AGENT =
@@ -231,15 +232,15 @@ function processBindings(
       if (!existing.description_en && b.desc_en) {
         existing.description_en = b.desc_en.value;
       }
-      if (!existing.coordinates && coord) existing.coordinates = coord;
-      if (!existing.official_url && b.official) {
-        existing.official_url = b.official.value;
+      if (preferCoordinate(existing.coordinates, coord)) existing.coordinates = coord;
+      if (preferString(existing.official_url, b.official?.value ?? null)) {
+        existing.official_url = b.official!.value;
       }
-      if (!existing.admin_code && adminCode) {
+      if (preferAdminCode(existing.admin_code, adminCode)) {
         existing.admin_code = adminCode;
         existing.prefecture_code = prefCode;
-      }
-      if (!existing.admin_name && b.adminLabel) {
+        existing.admin_name = b.adminLabel?.value ?? null;
+      } else if (adminCode === existing.admin_code && !existing.admin_name && b.adminLabel) {
         existing.admin_name = b.adminLabel.value;
       }
       if (typeQid && !existing.types.includes(typeQid)) {
@@ -665,6 +666,8 @@ async function main(): Promise<void> {
     }
   }
   const records = Array.from(all.values()).sort((a, b) => a.qid.localeCompare(b.qid));
+  // Rows arrive in no fixed order; sorted types keep the master stable.
+  for (const r of records) r.types.sort();
 
   const outPath = fileURLToPath(
     new URL("../../data/_state/wikidata_attractions.json", import.meta.url),
@@ -741,7 +744,11 @@ async function main(): Promise<void> {
       type_batch_size: TYPE_BATCH_SIZE,
       per_query_limit: PER_QUERY_LIMIT,
       license: "CC0",
-      fetcher_version: "v2.3",
+      fetcher_version: "v2.4",
+      // Fields with several Wikidata values are picked independently of row
+      // order (scrapers/lib/wikidata_pick.ts). The description translator
+      // switches to its v2 hash only once the master says so.
+      order_independent: true,
     },
     fetched_at: new Date().toISOString(),
     started_at: startedAt,

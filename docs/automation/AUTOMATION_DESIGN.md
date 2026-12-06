@@ -264,6 +264,15 @@ incremental by construction (only missing languages hit the model). So the
 monthly spend tracks the new-entity delta, not the whole dataset.
 `FULL_RETRANSLATE=1` (manual dispatch input) forces the full corpus.
 
+The hash only works if the master is stable between rebuilds. Wikidata
+returns multi-valued fields (several P131 areas, P625 points, P31 types) in
+no fixed order, so the fetchers pick them independently of row order
+(`scrapers/lib/wikidata_pick.ts`: the most specific municipality, the
+southernmost point, sorted types) and mark the master
+`source.order_independent`. On such a master the translator uses its `v2:`
+hash (sorted types, coordinates at prompt precision); rows stamped under the
+earlier hash are restamped without an API call.
+
 **Concurrency**: own group `translations`.
 
 ### Auxiliary workflows (unchanged)

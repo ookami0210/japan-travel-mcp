@@ -35,6 +35,7 @@
 import { writeFile, mkdir, readFile, readdir } from "node:fs/promises";
 import { existsSync } from "node:fs";
 import { fileURLToPath } from "node:url";
+import { preferAdminCode, preferCoordinate } from "../lib/wikidata_pick.js";
 
 const SPARQL_ENDPOINT = "https://query.wikidata.org/sparql";
 const USER_AGENT =
@@ -244,12 +245,12 @@ function processBindings(
       if (!existing.description_en && b.desc_en) {
         existing.description_en = b.desc_en.value;
       }
-      if (!existing.coordinates && coord) existing.coordinates = coord;
-      if (!existing.admin_code && adminCode) {
+      if (preferCoordinate(existing.coordinates, coord)) existing.coordinates = coord;
+      if (preferAdminCode(existing.admin_code, adminCode)) {
         existing.admin_code = adminCode;
         existing.prefecture_code = prefCode;
-      }
-      if (!existing.admin_name && b.adminLabel) {
+        existing.admin_name = b.adminLabel?.value ?? null;
+      } else if (adminCode === existing.admin_code && !existing.admin_name && b.adminLabel) {
         existing.admin_name = b.adminLabel.value;
       }
       if (typeQid && !existing.types.includes(typeQid)) {
@@ -409,6 +410,10 @@ async function main(): Promise<void> {
   const records = Array.from(all.values()).sort((a, b) =>
     a.qid.localeCompare(b.qid),
   );
+  for (const r of records) {
+    r.types.sort();
+    r.heritage_designations?.sort();
+  }
 
   const sidecarPath = fileURLToPath(
     new URL(
