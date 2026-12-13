@@ -23,6 +23,7 @@
 import { mkdir, writeFile, rename } from "node:fs/promises";
 import { dirname } from "node:path";
 import { fileURLToPath } from "node:url";
+import { runWithDeferredRetry } from "../lib/deferred_retry.js";
 
 const ROOT = new URL("../../", import.meta.url);
 const OUT_DIR = new URL("data/food/", ROOT);
@@ -30,6 +31,8 @@ const OUT_DIR = new URL("data/food/", ROOT);
 const OVERPASS_URL = "https://overpass-api.de/api/interpreter";
 /** Fair-use pause between prefecture queries (public Overpass etiquette). */
 const SLEEP_MS = 8000;
+/** Wait before coming back to the prefectures that failed in the first pass. */
+const SECOND_PASS_DELAY_MS = 5 * 60_000;
 const AMENITIES = ["restaurant", "cafe", "fast_food", "food_court", "ice_cream"];
 
 const PREFECTURE_SLUGS: Record<string, string> = {
@@ -162,49 +165,73 @@ async function main(): Promise<void> {
   const now = new Date().toISOString();
 
   for (const code of codes) {
-    const slug = PREFECTURE_SLUGS[code];
-    if (!slug) {
+    if (!PREFECTURE_SLUGS[code]) {
       console.error(`[osm_food] unknown prefecture code: ${code}`);
       process.exitCode = 2;
       return;
     }
-    const t0 = Date.now();
-    const elements = await fetchPrefecture(code);
-    const entries = elements
-      .map((el) => toEntry(el, code, now))
-      .filter((e): e is FoodEntry => e !== null);
-    const withHours = entries.filter((e) => e.hours_raw).length;
-    const withSite = entries.filter((e) => e.official_url).length;
-
-    const outPath = fileURLToPath(new URL(`${slug}.json`, OUT_DIR));
-    await mkdir(dirname(outPath), { recursive: true });
-    const tmp = `${outPath}.tmp`;
-    await writeFile(
-      tmp,
-      JSON.stringify(
-        {
-          prefecture: { code, name_en: slug },
-          generated_at: now,
-          source: {
-            name: "OpenStreetMap",
-            license: "ODbL 1.0",
-            url: "https://www.openstreetmap.org/copyright",
-            method: "Overpass API named-amenity query",
-          },
-          count: entries.length,
-          entries,
-        },
-        null,
-        2,
-      ),
-      "utf8",
-    );
-    await rename(tmp, outPath);
-    console.log(
-      `[osm_food] ${slug}: ${entries.length} venues (hours ${withHours}, official_url ${withSite}) in ${Math.round((Date.now() - t0) / 1000)}s`,
-    );
-    if (codes.length > 1) await new Promise((r) => setTimeout(r, SLEEP_MS));
   }
+
+  // One prefecture failing must not discard the others: each file is written
+  // as soon as its query returns, failed prefectures get a second pass at the
+  // end, and whatever still fails keeps its previously published file.
+  const { succeeded, failed } = await runWithDeferredRetry(
+    codes,
+    (code) => refreshPrefecture(code, now),
+    {
+      pauseMs: SLEEP_MS,
+      secondPassDelayMs: SECOND_PASS_DELAY_MS,
+      log: (msg) => console.warn(`[osm_food] ${msg}`),
+    },
+  );
+  if (failed.length > 0) {
+    for (const f of failed) {
+      console.error(`[osm_food] JP-${f.key} not refreshed: ${f.error}`);
+    }
+    console.error(
+      `[osm_food] ${succeeded.length} prefectures written, ${failed.length} failed (${failed.map((f) => `JP-${f.key}`).join(", ")}); their previous files stay in place`,
+    );
+    process.exitCode = 1;
+  }
+}
+
+async function refreshPrefecture(code: string, now: string): Promise<void> {
+  const slug = PREFECTURE_SLUGS[code];
+  const t0 = Date.now();
+  const elements = await fetchPrefecture(code);
+  const entries = elements
+    .map((el) => toEntry(el, code, now))
+    .filter((e): e is FoodEntry => e !== null);
+  const withHours = entries.filter((e) => e.hours_raw).length;
+  const withSite = entries.filter((e) => e.official_url).length;
+
+  const outPath = fileURLToPath(new URL(`${slug}.json`, OUT_DIR));
+  await mkdir(dirname(outPath), { recursive: true });
+  const tmp = `${outPath}.tmp`;
+  await writeFile(
+    tmp,
+    JSON.stringify(
+      {
+        prefecture: { code, name_en: slug },
+        generated_at: now,
+        source: {
+          name: "OpenStreetMap",
+          license: "ODbL 1.0",
+          url: "https://www.openstreetmap.org/copyright",
+          method: "Overpass API named-amenity query",
+        },
+        count: entries.length,
+        entries,
+      },
+      null,
+      2,
+    ),
+    "utf8",
+  );
+  await rename(tmp, outPath);
+  console.log(
+    `[osm_food] ${slug}: ${entries.length} venues (hours ${withHours}, official_url ${withSite}) in ${Math.round((Date.now() - t0) / 1000)}s`,
+  );
 }
 
 main().catch((err) => {
