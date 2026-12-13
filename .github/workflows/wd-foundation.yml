@@ -222,7 +222,13 @@ jobs:
           python3 scripts/inject_bunka_kunishitei.py || true
 
       - name: Run leg = industry-shukubo (#26 / #27 / #37)
+        id: shukubo
         if: steps.gate.outputs.run == 'true' && matrix.leg == 'industry-shukubo'
+        # The three sources are unrelated sites. A failure is recorded and the
+        # leg carries on, so the sources that did answer are still published
+        # by the sync step; "Fail if a source in this leg failed" below then
+        # turns the leg red.
+        continue-on-error: true
         env:
           # The previous files come from the prefetch step; refuse to treat a
           # missing one as a first run (scrapers/lib/r3_write_guard.ts).
@@ -241,9 +247,14 @@ jobs:
             echo "::error::all retries failed: $*"
             return 1
           }
-          retry npx tsx scrapers/sources/fetch_hito_yu_kai.ts
-          retry npx tsx scrapers/sources/fetch_koyasan_shukubo.ts
-          retry python3 scrapers/sources/fetch_kyoto_sect_shukubo.py
+          failed=""
+          retry npx tsx scrapers/sources/fetch_hito_yu_kai.ts || failed="$failed hito_yu_kai"
+          retry npx tsx scrapers/sources/fetch_koyasan_shukubo.ts || failed="$failed koyasan_shukubo"
+          retry python3 scrapers/sources/fetch_kyoto_sect_shukubo.py || failed="$failed kyoto_sect_shukubo"
+          if [ -n "$failed" ]; then
+            echo "::error::sources failed:$failed"
+            exit 1
+          fi
 
       - name: Run leg = west-goldenroute (#39)
         if: steps.gate.outputs.run == 'true' && matrix.leg == 'west-goldenroute'
@@ -265,6 +276,14 @@ jobs:
           python3 scrapers/hf/upload_dataset.py \
             --commit-message "wd-foundation ${{ matrix.leg }} $(date -u +%Y-%m-%d)" \
             --no-card
+
+      # Legs that run with continue-on-error report here, after the sync, so
+      # a partial failure still reaches Slack and the run summary.
+      - name: Fail if a source in this leg failed
+        if: steps.shukubo.outcome == 'failure'
+        run: |
+          echo "::error::leg ${{ matrix.leg }} finished with failed sources; see the leg step above"
+          exit 1
 
       - name: Slack — leg summary
         if: always() && steps.gate.outputs.run == 'true'
