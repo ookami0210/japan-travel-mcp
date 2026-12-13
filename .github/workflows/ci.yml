@@ -16,6 +16,12 @@ concurrency:
 permissions:
   contents: read
 
+env:
+  # onnxruntime-node's install script downloads GPU (CUDA) binaries from
+  # nuget.org on linux/x64. The runners use the CPU binaries bundled in the
+  # package, and that download times out often enough to fail whole runs.
+  ONNXRUNTIME_NODE_INSTALL: skip
+
 jobs:
   build-test:
     runs-on: ubuntu-latest
