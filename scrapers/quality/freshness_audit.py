@@ -23,12 +23,15 @@ import argparse
 import fnmatch
 import json
 import os
+import re
 import sys
 import urllib.request
 from datetime import datetime, timezone
 
 HF_REPO = os.environ.get("HF_DATASET_REPO", "open-travel/japan-travel-mcp-data")
 TREE_BASE = f"https://huggingface.co/api/datasets/{HF_REPO}/tree/main"
+# 50 entries per page; no monitored directory is anywhere near this many.
+MAX_TREE_PAGES = 200
 
 # Monitored files: glob (relative to dataset root) → (max_age_days, min_bytes).
 # max_age_days is the declared cadence plus a grace margin so a single late
@@ -85,13 +88,38 @@ def dirs_to_scan() -> list[str]:
     return sorted(out)
 
 
+def next_page_url(link_header: str | None) -> str | None:
+    """Return the rel="next" target of an HTTP Link header, if any."""
+    if not link_header:
+        return None
+    for part in link_header.split(","):
+        m = re.match(r'\s*<([^>]+)>\s*;\s*rel="?next"?', part)
+        if m:
+            return m.group(1)
+    return None
+
+
 def fetch_tree(path: str) -> list[dict]:
-    url = f"{TREE_BASE}/{path}?expand=true"
-    req = urllib.request.Request(
-        url, headers={"User-Agent": "japan-travel-mcp-freshness-audit/1.0"}
-    )
-    with urllib.request.urlopen(req, timeout=60) as r:
-        return json.load(r)
+    """List one dataset directory, following every page.
+
+    The tree API returns 50 entries per page when ``expand=true`` and points
+    at the rest through a ``Link: <...>; rel="next"`` header. Reading only the
+    first page reports files on later pages as missing.
+    """
+    url: str | None = f"{TREE_BASE}/{path}?expand=true"
+    out: list[dict] = []
+    for _ in range(MAX_TREE_PAGES):
+        if url is None:
+            return out
+        req = urllib.request.Request(
+            url, headers={"User-Agent": "japan-travel-mcp-freshness-audit/1.0"}
+        )
+        with urllib.request.urlopen(req, timeout=60) as r:
+            out.extend(json.load(r))
+            url = next_page_url(r.headers.get("Link"))
+    if url is not None:
+        raise RuntimeError(f"{path}: more than {MAX_TREE_PAGES} pages")
+    return out
 
 
 def audit() -> list[dict]:

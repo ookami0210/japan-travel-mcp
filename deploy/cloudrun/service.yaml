@@ -44,6 +44,11 @@ spec:
               value: "120"
             - name: JAPAN_TRAVEL_MCP_RATE_WINDOW_MS
               value: "60000"
+            # Cloud Run's front end appends the caller's address to
+            # X-Forwarded-For, so one hop from the end is the client. Use "2"
+            # behind an external load balancer.
+            - name: JAPAN_TRAVEL_MCP_TRUSTED_PROXY_HOPS
+              value: "1"
           resources:
             limits:
               cpu: "1"

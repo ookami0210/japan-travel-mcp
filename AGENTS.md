@@ -95,7 +95,7 @@ japan-travel-mcp/
 ├── tests/lib/                     # Vitest unit tests for scrapers/lib + src/lib
 ├── tests/fixtures/                # Static input fixtures (prefectures, municipalities)
 ├── docs/                          # Policies, ADRs, automation design, quality iterations
-└── .github/workflows/             # 16 workflows: see "Automation" below
+└── .github/workflows/             # 18 workflows: see "Automation" below
 ```
 
 ---
@@ -442,6 +442,7 @@ Times are JST. The cron lines are UTC, so a 19:00–23:59 UTC slot lands on the 
 | `no-internal-leakage.yml` | push + every PR | Server-side run of `.githooks/_scan.sh`; cannot be bypassed with `--no-verify`. |
 | `pii-guard.yml` | push + every PR | Scans the tracked tree for personal data patterns. |
 | `selection-eval.yml` | manual only | Tool-selection eval: does an LLM pick the right MCP tool for a travel query. Needs `ANTHROPIC_API_KEY`. |
+| `hf-remove-residue.yml` | manual only | Lists sync conflict copies (`name 2.json`) and backups (`*.bak`, `*.bak_*`) on the HF dataset; with `apply=true` deletes them in one commit (`scrapers/hf/delete_residue.py`). Uploads only add or replace, so nothing else removes them. |
 | `publish.yml` | git tag `v*` (or manual dry-run) | Publishes to npm with provenance. Bump via `npm version <part> && git push --follow-tags`. |
 
 **Required secrets**: `HF_TOKEN`, `ANTHROPIC_API_KEY`, `SLACK_WEBHOOK_URL`,

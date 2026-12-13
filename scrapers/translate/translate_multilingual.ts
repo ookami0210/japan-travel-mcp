@@ -41,6 +41,12 @@ import { dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 import { enforceSpendGuard } from "../lib/spend_guard.js";
 
+import {
+  containsKana,
+  needsZhKanaRetry,
+  toSimplifiedZh,
+} from "./lib/zh_script.js";
+
 const ROOT = new URL("../../", import.meta.url);
 const WP_MULTI_PATH = new URL(
   "data/glossary/wikipedia_multilingual.json",
@@ -86,7 +92,7 @@ const TARGET_LANGUAGES = [
 const LANGUAGE_DESCRIPTIONS: Record<(typeof TARGET_LANGUAGES)[number], string> =
   {
     en: "English (American spelling). Use established Wikipedia-style names if known (e.g. 'Itsukushima Shrine', 'Mount Fuji'). Apply suffix glossary rules.",
-    zh: "Chinese (Simplified, modern PRC convention). Use the Japanese kanji form when shared between languages, otherwise transliterate to Chinese characters that preserve the original Japanese reading.",
+    zh: "Chinese (Simplified characters only, modern PRC convention). Write every character in its Simplified form (観 → 观, 沢 → 泽, 縣 → 县); do not copy Japanese or Traditional forms. Never output hiragana or katakana: drop a linking ヶ / ケ / ノ (関ヶ原 → 关原, 霞ヶ関 → 霞关), write の as 之 or drop it as Chinese usage prefers (天の川 → 天之川), translate common nouns (滝 → 瀑布, 湯 → 温泉 where it means a hot spring), and transliterate katakana loanwords into Chinese characters (サント・ドミンゴ教会 → 圣多明我教堂).",
     ko: "Korean (Hangul). Use Korean transliteration of the Japanese reading (e.g. '이쓰쿠시마 신사' for 厳島神社).",
     fr: "French. Translate generic suffixes (Castle/Shrine/Temple) to French equivalents (château/sanctuaire/temple). Keep proper-noun stems romanized in modified Hepburn.",
     es: "Spanish. Same pattern as French — translate suffixes (castillo/santuario/templo), keep proper-noun stems romanized.",
@@ -156,6 +162,18 @@ async function loadGlossaries(): Promise<string> {
 interface PriorRow {
   translations: Record<string, string | null>;
   sources: Record<string, string>;
+  /** A kana retry was already spent on this row's zh name. */
+  zhKanaRetried: boolean;
+}
+
+/** A stored zh name that holds kana and has not been retried yet. */
+function zhNeedsRetry(priorRow: PriorRow | undefined): boolean {
+  if (!priorRow) return false;
+  return needsZhKanaRetry({
+    zh: priorRow.translations?.zh,
+    source: priorRow.sources?.zh,
+    kanaRetried: priorRow.zhKanaRetried,
+  });
 }
 
 /**
@@ -177,11 +195,13 @@ async function loadExistingMultilingual(): Promise<Map<string, PriorRow>> {
         qid: string;
         translations?: Record<string, string | null>;
         sources?: Record<string, string>;
+        zh_kana_retried?: boolean;
       };
       if (r.qid) {
         map.set(r.qid, {
           translations: r.translations ?? {},
           sources: r.sources ?? {},
+          zhKanaRetried: r.zh_kana_retried === true,
         });
       }
     } catch {
@@ -227,6 +247,10 @@ function selectForTranslation(
     for (const lang of TARGET_LANGUAGES) {
       if (p.titles[lang]) {
         existing[lang] = p.titles[lang]!; // from Wikipedia sitelinks
+      } else if (lang === "zh" && zhNeedsRetry(priorRow)) {
+        // The stored zh name still holds kana: ask again, once, and do not
+        // show the model the old value as an anchor.
+        missing.push(lang);
       } else if (priorRow?.translations?.[lang]) {
         existing[lang] = priorRow.translations[lang]!; // already filled last run
       } else if (wikidataLabel(a, lang)) {
@@ -512,6 +536,8 @@ async function writeBack(
   const lines: string[] = [];
   let aiFilledCount = 0;
   let wpOnlyCount = 0;
+  let zhNormalized = 0;
+  let zhKanaLeft = 0;
   for (const p of pairs) {
     if (!p.titles.ja) continue;
     const ai = aiByQid.get(p.qid);
@@ -539,12 +565,31 @@ async function writeBack(
     }
     if (ai) aiFilledCount++;
     else wpOnlyCount++;
+
+    // zh is Simplified Chinese whatever the name came from. The conversion
+    // is deterministic and idempotent, so it runs on every row, every run.
+    if (merged.zh) {
+      const simplified = toSimplifiedZh(merged.zh);
+      if (simplified !== merged.zh) {
+        merged.zh = simplified;
+        sources.zh = "script_normalized";
+        zhNormalized++;
+      }
+      if (containsKana(simplified)) zhKanaLeft++;
+    }
+    // One retry per row: mark it once this run got an answer for a zh name
+    // that was queued because of kana, and keep the mark afterwards.
+    const retriedNow =
+      zhNeedsRetry(priorRow) && Boolean(ai?.translations?.zh);
+    const zhKanaRetried = priorRow?.zhKanaRetried === true || retriedNow;
+
     lines.push(
       JSON.stringify({
         qid: p.qid,
         translations: merged,
         sources,
         domain: "japan_tourism_attraction",
+        ...(zhKanaRetried ? { zh_kana_retried: true } : {}),
       }),
     );
   }
@@ -552,7 +597,8 @@ async function writeBack(
   await mkdir(dirname(fileURLToPath(OUTPUT_JSONL)), { recursive: true });
   await writeFile(fileURLToPath(OUTPUT_JSONL), lines.join("\n") + "\n", "utf8");
   process.stderr.write(
-    `[translate-multi] multilingual_complete.jsonl: ${lines.length} rows (ai=${aiFilledCount}, wp_only=${wpOnlyCount})\n`,
+    `[translate-multi] multilingual_complete.jsonl: ${lines.length} rows (ai=${aiFilledCount}, wp_only=${wpOnlyCount})\n` +
+      `[translate-multi] zh script: ${zhNormalized} names converted to Simplified this run, ${zhKanaLeft} still hold kana\n`,
   );
 }
 
