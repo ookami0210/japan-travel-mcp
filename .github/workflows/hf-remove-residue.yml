@@ -1,0 +1,49 @@
+# Remove residue from the Hugging Face dataset — manual only.
+#
+# Uploads only add or replace files, so sync conflict copies ("name 2.json")
+# and iteration backups ("*.bak", "*.bak_*") that reached the dataset before
+# upload_dataset.py learned to skip them stay there until deleted on purpose.
+# scrapers/hf/delete_residue.py lists them; with apply=true it deletes them in
+# one commit. A conflict copy whose original is gone is never deleted.
+#
+# The default run only lists. The deletion is a normal dataset commit and can
+# be reverted from the dataset's history.
+
+name: hf-remove-residue
+
+on:
+  workflow_dispatch:
+    inputs:
+      apply:
+        description: "Delete the listed files (false = list only)"
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+jobs:
+  residue:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install huggingface_hub
+        run: python3 -m pip install --quiet huggingface_hub
+
+      - name: List or delete residue
+        env:
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+          HF_DATASET_REPO: open-travel/japan-travel-mcp-data
+          APPLY: ${{ github.event.inputs.apply }}
+        run: |
+          if [ "$APPLY" = "true" ]; then
+            python3 scrapers/hf/delete_residue.py --apply
+          else
+            python3 scrapers/hf/delete_residue.py
+          fi
