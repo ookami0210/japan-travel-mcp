@@ -11,6 +11,8 @@
  *
  * Env:
  *   PORT                       (default 7860 — HF Spaces convention)
+ *   JAPAN_TRAVEL_MCP_TRUSTED_PROXY_HOPS  (proxies in front; default 1 on
+ *                              Cloud Run, 0 elsewhere)
  *   JAPAN_TRAVEL_MCP_CACHE     (data cache override)
  *   HF_TOKEN                   (required while the HF dataset is private)
  */
@@ -23,6 +25,7 @@ import {
   type Server as HttpServer,
   type ServerResponse,
 } from "node:http";
+import { resolveClientIp, trustedProxyHopsFromEnv } from "./lib/client_ip.js";
 import { realpathSync } from "node:fs";
 import { pathToFileURL } from "node:url";
 // Re-use the exact tool registry + handler from the stdio entrypoint.
@@ -48,6 +51,9 @@ export interface RateLimitOptions {
 
 export interface HttpHandlerOptions {
   rate?: RateLimitOptions;
+  /** Proxies in front of the server whose X-Forwarded-For entries are
+   *  trusted. Defaults from env (see trustedProxyHopsFromEnv). */
+  trustedProxyHops?: number;
   /** Structured access logger. Defaults to a stderr line; pass null to silence. */
   log?: ((entry: AccessLogEntry) => void) | null;
 }
@@ -102,13 +108,15 @@ export function makeRateLimiter(opts: RateLimitOptions) {
   };
 }
 
-/** Best-effort client IP: trust the first X-Forwarded-For hop (set by Cloud
- *  Run / load balancers), else the socket peer. */
-function clientIp(req: IncomingMessage): string {
-  const xff = req.headers["x-forwarded-for"];
-  const raw = Array.isArray(xff) ? xff[0] : xff;
-  if (raw && raw.length > 0) return raw.split(",")[0].trim();
-  return req.socket.remoteAddress ?? "unknown";
+/** Client address for the limiter and the access log. Only the
+ *  X-Forwarded-For entries appended by trusted proxies count; see
+ *  src/lib/client_ip.ts. */
+function clientIp(req: IncomingMessage, trustedProxyHops: number): string {
+  return resolveClientIp({
+    forwardedFor: req.headers["x-forwarded-for"],
+    remoteAddress: req.socket.remoteAddress,
+    trustedProxyHops,
+  });
 }
 
 function defaultAccessLog(entry: AccessLogEntry): void {
@@ -137,11 +145,12 @@ export function createHttpHandler(
 ): (req: IncomingMessage, res: ServerResponse) => Promise<void> {
   const rateCheck = makeRateLimiter(opts.rate ?? rateLimitFromEnv());
   const log = opts.log === undefined ? defaultAccessLog : opts.log;
+  const trustedProxyHops = opts.trustedProxyHops ?? trustedProxyHopsFromEnv();
 
   return async (req, res) => {
     const start = Date.now();
     if (log) {
-      const ipForLog = clientIp(req);
+      const ipForLog = clientIp(req, trustedProxyHops);
       res.on("finish", () =>
         log({
           method: req.method,
@@ -172,7 +181,7 @@ export function createHttpHandler(
     }
 
     // Per-IP rate limit on the one route that does real work.
-    const verdict = rateCheck(clientIp(req));
+    const verdict = rateCheck(clientIp(req, trustedProxyHops));
     if (!verdict.ok) {
       res.writeHead(429, {
         "Content-Type": "application/json",
