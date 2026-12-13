@@ -148,6 +148,7 @@ always-on option.
 | `JAPAN_TRAVEL_MCP_CACHE` | `~/.japan-travel-mcp/data` | Where the dataset cache lives. On Cloud Run use `/tmp/...` (in-memory) or a mounted volume. |
 | `JAPAN_TRAVEL_MCP_RATE_LIMIT` | `120` | Max `/mcp` requests per IP per window. `0` disables limiting. |
 | `JAPAN_TRAVEL_MCP_RATE_WINDOW_MS` | `60000` | Rate-limit window length (ms). |
+| `JAPAN_TRAVEL_MCP_TRUSTED_PROXY_HOPS` | `1` on Cloud Run, else `0` | Proxies in front of the server whose `X-Forwarded-For` entries are trusted. The client address is read that many entries from the end. See the security notes. |
 | `JAPAN_TRAVEL_MCP_REFRESH_TTL_HOURS` | `24` | How often a long-lived host re-checks the dataset for updates. |
 | `JAPAN_TRAVEL_MCP_NO_REFRESH` | unset | Set to pin the cache and never check upstream. |
 | `HF_TOKEN` | unset | Only needed if the HF dataset is private. |
@@ -168,10 +169,21 @@ configured via JSON (URL-style connectors):
 
 ## Security notes for a public endpoint
 
-- **Rate limiting** is on by default (`120 req/IP/min`) and trusts the first
-  `X-Forwarded-For` hop, which Cloud Run / load balancers set correctly. Tune
-  via the env vars above. The limiter is per-instance — for multi-instance
-  deployments put a shared limiter (Cloud Armor, an API gateway) in front.
+- **Rate limiting** is on by default (`120 req/IP/min`). Tune via the env vars
+  above. The limiter is per-instance — for multi-instance deployments put a
+  shared limiter (Cloud Armor, an API gateway) in front.
+- **Which address counts as the client**: each proxy appends to
+  `X-Forwarded-For`, and whatever the caller sent stays at the front, so the
+  first entry is caller-controlled. The server counts from the right instead:
+  with `JAPAN_TRAVEL_MCP_TRUSTED_PROXY_HOPS=N` the client is the Nth entry
+  from the end. Cloud Run's front end appends the address it saw, so the
+  default there is `1`. Set `2` when an external load balancer sits in front
+  of Cloud Run. With no proxy in front (a VM with the port open) keep `0`: the
+  header is ignored and the socket peer is used. If the header has fewer
+  entries than the configured hops, the socket peer is used.
+  Behind any other reverse proxy (nginx, a hosted container platform) set it
+  to the number of proxies in front; left at `0` there, every caller shares
+  the proxy's address and therefore one bucket.
 - **Access logs**: one line per request to stderr (`ip method url status ms`),
   health probes excluded. These flow to Cloud Logging automatically on GCP.
 - **`--allow-unauthenticated`** makes `/mcp` world-reachable (the point of a
