@@ -112,6 +112,8 @@ interface MultilingualPair {
 interface Attraction {
   qid: string;
   name_ja: string | null;
+  name_en?: string | null;
+  name_ko?: string | null;
   prefecture_code: string;
   admin_name: string | null;
   types: string[];
@@ -192,6 +194,19 @@ async function loadExistingMultilingual(): Promise<Map<string, PriorRow>> {
 // ──────────────────────────────────────────────────────────────────────
 // Select what to translate
 
+/**
+ * Wikidata labels the master already holds, used before asking the model.
+ * Only en and ko: the master's zh label can be either script, and the
+ * output must be Simplified Chinese.
+ */
+const LABEL_LANGS = ["en", "ko"] as const;
+
+function wikidataLabel(a: Attraction | undefined, lang: string): string | null {
+  if (!a || !(LABEL_LANGS as readonly string[]).includes(lang)) return null;
+  const v = a[`name_${lang}`];
+  return typeof v === "string" && v.trim() ? v.trim() : null;
+}
+
 function selectForTranslation(
   pairs: MultilingualPair[],
   attractions: Map<string, Attraction>,
@@ -201,6 +216,10 @@ function selectForTranslation(
   for (const p of pairs) {
     const ja = p.titles.ja;
     if (!ja) continue; // need a Japanese anchor
+    // The sitelink file can be older than the master; an item the master no
+    // longer holds is not served, so its name is not worth translating.
+    const a = attractions.get(p.qid);
+    if (!a) continue;
 
     const priorRow = prior.get(p.qid);
     const existing: Record<string, string> = { ja };
@@ -210,16 +229,15 @@ function selectForTranslation(
         existing[lang] = p.titles[lang]!; // from Wikipedia sitelinks
       } else if (priorRow?.translations?.[lang]) {
         existing[lang] = priorRow.translations[lang]!; // already filled last run
+      } else if (wikidataLabel(a, lang)) {
+        existing[lang] = wikidataLabel(a, lang)!; // Wikidata label, no AI needed
       } else {
         missing.push(lang);
       }
     }
-    if (missing.length === 0) continue; // fully covered (sitelinks + prior run)
+    if (missing.length === 0) continue; // fully covered (sitelinks + prior run + labels)
 
-    const a = attractions.get(p.qid);
-    const context = a
-      ? [a.admin_name, a.prefecture_code].filter(Boolean).join(", ")
-      : "";
+    const context = [a.admin_name, a.prefecture_code].filter(Boolean).join(", ");
 
     out.push({
       qid: p.qid,
@@ -481,6 +499,7 @@ async function writeBack(
   pairs: MultilingualPair[],
   results: TranslationResult[],
   prior: Map<string, PriorRow>,
+  attractions: Map<string, Attraction>,
 ): Promise<void> {
   const aiByQid = new Map<string, TranslationResult>();
   for (const r of results) aiByQid.set(r.qid, r);
@@ -511,6 +530,9 @@ async function writeBack(
         // and have to be re-translated, defeating the incremental selection).
         merged[lang] = priorRow.translations[lang];
         sources[lang] = priorRow.sources?.[lang] ?? "ai_translated";
+      } else if (wikidataLabel(attractions.get(p.qid), lang)) {
+        merged[lang] = wikidataLabel(attractions.get(p.qid), lang);
+        sources[lang] = "wikidata_label";
       } else {
         merged[lang] = null;
       }
@@ -588,7 +610,7 @@ async function main(): Promise<void> {
     process.stderr.write(
       "[translate-multi] nothing to translate — writing pass-through output\n",
     );
-    await writeBack([], pairs, [], prior);
+    await writeBack([], pairs, [], prior, attractions);
     return;
   }
 
@@ -652,7 +674,7 @@ async function main(): Promise<void> {
   process.stderr.write(
     `[translate-multi] aggregated ${allResults.length} translation results across ${batchIds.length} batch(es)\n`,
   );
-  await writeBack(items, pairs, allResults, prior);
+  await writeBack(items, pairs, allResults, prior, attractions);
   process.stderr.write("[translate-multi] done\n");
 }
 
