@@ -40,6 +40,16 @@ on:
         description: "Cap the number of entities translated this run (0 = no cap). Use a small value for a cheap diagnostic run."
         required: false
         default: "0"
+      passes:
+        description: "Which passes to run: both, names or descriptions. Scheduled and upstream-triggered runs always run both."
+        required: false
+        default: "both"
+        type: choice
+        options: [both, names, descriptions]
+      names_guard_max:
+        description: "Raise the names spend guard for this run only (blank = default 1000). Set it to the planned count once that spend is approved."
+        required: false
+        default: ""
 
 concurrency:
   group: translations
@@ -90,10 +100,13 @@ jobs:
         env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
           AI_LIMIT: ${{ github.event.inputs.ai_limit }}
+          NAMES_SPEND_GUARD_MAX: ${{ github.event.inputs.names_guard_max }}
+        if: github.event.inputs.passes != 'descriptions'
         continue-on-error: true
         run: npx tsx scrapers/translate/translate_multilingual.ts
 
       - name: Incremental 17-language descriptions
+        if: github.event.inputs.passes != 'names'
         env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
           FULL_RETRANSLATE: ${{ github.event.inputs.full_retranslate }}
