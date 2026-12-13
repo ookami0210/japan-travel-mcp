@@ -13062,7 +13062,7 @@ const TOOLS = [
   {
     name: "get_multilingual",
     description:
-      "Returns multilingual NAMES (Japanese / English / Chinese / Korean) for a tourist spot, plus coordinates and Wikidata link.\n\nThis is the lightweight name-lookup tool. For rich 200-300 character DESCRIPTIONS in 17 languages, use get_description instead.",
+      "Returns multilingual NAMES (Japanese / English / Simplified Chinese / Korean) for a tourist spot, plus coordinates and Wikidata link.\n\nThis is the lightweight name-lookup tool. For rich 200-300 character DESCRIPTIONS in 17 languages, use get_description instead.",
     inputSchema: {
       type: "object",
       properties: {
