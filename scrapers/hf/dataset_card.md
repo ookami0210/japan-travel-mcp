@@ -161,6 +161,11 @@ Bunka-cho intangible records, UNESCO ICH) translated to the same 17
 languages = 12,420 more cells. Plus 13,961 canonical names × 18 languages
 = 237,337 more cells.
 
+The `zh` name of a spot is Simplified Chinese. Names taken from Chinese
+Wikipedia sitelinks or written with Japanese character forms are converted
+with a deterministic character mapping (OpenCC plus a short supplement) and
+carry `sources.zh = "script_normalized"`.
+
 ## Refresh cadence
 
 The GitHub Actions cron in the [code repo](https://github.com/ookami0210/japan-travel-mcp)
