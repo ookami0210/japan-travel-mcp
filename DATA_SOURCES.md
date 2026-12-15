@@ -733,7 +733,10 @@ requires either extending an existing channel or creating a new one.
 
 #### #27 — 高野山宿坊組合 公式宿坊リスト
 - **Authority**: 高野山宿坊協会 (official Koyasan shukubo association)
-- **URL**: https://www.shukubo.net/contents/stay/
+- **URL**: https://koyasan-shukubo.net/provider/detail?providerId=<n> (the
+  association's own booking site; temple facts only, no plans, prices or
+  reviews). The older site www.shukubo.net redirects every page to a
+  maintenance notice that points here.
 - **License**: 公式団体の公開情報
 - **Fetcher**: `scrapers/sources/fetch_koyasan_shukubo.ts`
 - **Output**: `data/r3/koyasan_shukubo.json` (planned)
@@ -1320,6 +1323,12 @@ contract.
 ---
 
 ## Change log
+
+- 2026-12-15 — #27 (Koyasan shukubo) reads the association's own booking
+  site, koyasan-shukubo.net, since www.shukubo.net has shown only a
+  maintenance notice for weeks. Records gain postal code, coordinate and
+  reading; `shukubo_id` values carry over from the previous file so
+  `koyasan_shukubo:<id>` keys do not change.
 
 - 2026-11-15 — registry fetchers (the R3 rotation and the #26 / #27 / #37
   industry lodging lists) now refuse to replace a populated output with an
