@@ -597,9 +597,13 @@ interface KoyasanShukuboRecord {
   prefecture_jp: string;
   prefecture_codes: string[];
   municipality_jp: string;
+  postal_code?: string | null;
   address_jp: string | null;
   phone: string | null;
+  latitude?: number | null;
+  longitude?: number | null;
   description_ja: string | null;
+  description_source_url?: string | null;
   source_url: string;
   fetched_at: string;
 }
@@ -3347,6 +3351,7 @@ async function searchR3Registries(
             phone: r.phone,
             authority: r.authority,
             source_url: r.source_url,
+            description_source_url: r.description_source_url ?? null,
             lodging_type: "shukubo",
             designation_jp: "高野山宿坊協会 加盟",
             designation_en: "Member of Koyasan Shukubo Association (Mt. Koya temple lodging)",
@@ -6200,14 +6205,18 @@ async function getHotels(args: {
             name_en: r.name_en,
             type: "shukubo",
             lodging_type: "shukubo",
-            coordinates: null,
+            coordinates:
+              r.latitude != null && r.longitude != null
+                ? { lat: r.latitude, lng: r.longitude }
+                : null,
             phone: r.phone,
             website: null,
-            postal_code: null,
+            postal_code: r.postal_code ?? null,
             street: r.address_jp,
             prefecture_code: r.prefecture_codes[0] ?? null,
             municipality: r.municipality_jp,
             description_ja: r.description_ja,
+            description_source_url: r.description_source_url ?? null,
             authority: r.authority,
             designation_jp: "高野山宿坊協会 加盟",
             designation_en: "Member of Koyasan Shukubo Association",
@@ -8096,7 +8105,7 @@ async function loadKoyasanShukubo(): Promise<R3SourceFile<KoyasanShukuboRecord> 
       count: number; records: KoyasanShukuboRecord[];
     };
     cachedKoyasanShukubo = {
-      source: { name: raw.source, authority: raw.authority, url: "https://www.shukubo.net/", license: "official-org-public" },
+      source: { name: raw.source, authority: raw.authority, url: "https://koyasan-shukubo.net/", license: "official-org-public" },
       fetched_at: raw.fetched_at,
       total: raw.count,
       records: raw.records,
