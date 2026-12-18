@@ -1,5 +1,16 @@
 # AGENTS.md
 
+## Baseline rules for every session (read first)
+
+These rules apply in every session, including cloud and mobile sessions, where machine-level instructions, memory and local git hooks are not loaded.
+
+1. **Voice and attribution.** Follow [`AGENT_VOICE_POLICY.md`](AGENT_VOICE_POLICY.md). No AI co-author trailers, AI generation signatures or session links in commit messages, PR titles, PR bodies or files. Local hooks are not active in a fresh clone, so run `bash .githooks/_scan.sh` on the diff and on the commit message before committing.
+2. **Secrets.** Never read, print, create or edit `.env` or any other secret value. Check configuration by variable name only, never by value.
+3. **Personal data.** Never put real personal data in the repo. Fixtures and samples must be fictional.
+4. **Staging files.** Review `git status` before committing and stage files by explicit path, never with `git add .`. Do not commit caches or build output.
+5. **Pull requests.** Every change goes through a PR, one issue per PR. Do not merge without an explicit request from the maintainer. In the PR body, state what was tested and what was not.
+6. **Testing.** Check a change against the real shape of the data the code receives in production (actual field names and values), not only against data made up for the test.
+
 Operator's guide for AI coding agents (Claude Code, Cursor, Codex, Aider, etc.)
 working on this repository. User-facing docs live in [`README.md`](README.md);
 this file is the **engineering** brief.
