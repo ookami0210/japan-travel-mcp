@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "last_run_at": "2026-12-22T17:36:48.146Z",
+  "last_run_at": "2026-12-22T21:50:39.569Z",
   "per_municipality": {
     "102016": {
       "last_scraped_at": "2026-12-20T19:03:11.953Z",
@@ -1516,21 +1516,21 @@
     },
     "131016": {
       "last_scraped_at": "2026-12-17T16:24:13.209Z",
-      "last_status": "failed",
-      "pages_fetched": 12,
-      "spots_found": 0,
-      "error_count": 12,
-      "truncated_at_cap": false,
-      "total_pages": 12
-    },
-    "131024": {
-      "last_scraped_at": "2026-12-17T12:56:43.373Z",
       "last_status": "in_progress",
       "pages_fetched": 0,
       "spots_found": 0,
       "error_count": 0,
       "truncated_at_cap": false,
-      "total_pages": 40
+      "total_pages": 970
+    },
+    "131024": {
+      "last_scraped_at": "2026-12-22T20:44:58.575Z",
+      "last_status": "partial",
+      "pages_fetched": 871,
+      "spots_found": 806,
+      "error_count": 65,
+      "truncated_at_cap": false,
+      "total_pages": 871
     },
     "131032": {
       "last_scraped_at": "2026-12-20T15:02:35.962Z",
@@ -1696,12 +1696,12 @@
     },
     "131211": {
       "last_scraped_at": "2026-12-17T19:10:42.923Z",
-      "last_status": "partial",
-      "pages_fetched": 633,
-      "spots_found": 629,
-      "error_count": 4,
+      "last_status": "in_progress",
+      "pages_fetched": 0,
+      "spots_found": 0,
+      "error_count": 0,
       "truncated_at_cap": false,
-      "total_pages": 4290
+      "total_pages": 3
     },
     "131229": {
       "last_scraped_at": "2026-12-20T15:38:12.337Z",
@@ -2758,12 +2758,12 @@
     },
     "152102": {
       "last_scraped_at": "2026-12-17T18:34:40.383Z",
-      "last_status": "partial",
-      "pages_fetched": 211,
-      "spots_found": 207,
-      "error_count": 5,
+      "last_status": "in_progress",
+      "pages_fetched": 0,
+      "spots_found": 0,
+      "error_count": 0,
       "truncated_at_cap": false,
-      "total_pages": 892
+      "total_pages": 436
     },
     "152111": {
       "last_scraped_at": "2026-12-19T21:30:13.254Z",
@@ -2817,7 +2817,7 @@
       "spots_found": 0,
       "error_count": 0,
       "truncated_at_cap": false,
-      "total_pages": 76
+      "total_pages": 2396
     },
     "152226": {
       "last_scraped_at": "2026-12-20T10:30:54.468Z",
@@ -2838,13 +2838,13 @@
       "total_pages": 54
     },
     "152242": {
-      "last_scraped_at": "2026-12-17T11:58:59.269Z",
-      "last_status": "in_progress",
-      "pages_fetched": 0,
-      "spots_found": 0,
-      "error_count": 0,
+      "last_scraped_at": "2026-12-22T20:34:03.605Z",
+      "last_status": "partial",
+      "pages_fetched": 335,
+      "spots_found": 308,
+      "error_count": 25,
       "truncated_at_cap": false,
-      "total_pages": 169
+      "total_pages": 335
     },
     "152251": {
       "last_scraped_at": "2026-12-19T19:26:13.910Z",
@@ -3558,13 +3558,13 @@
       "total_pages": 387
     },
     "193658": {
-      "last_scraped_at": "2026-12-17T15:04:40.433Z",
+      "last_scraped_at": "2026-12-22T19:19:53.321Z",
       "last_status": "partial",
-      "pages_fetched": 54,
-      "spots_found": 24,
-      "error_count": 30,
+      "pages_fetched": 51,
+      "spots_found": 22,
+      "error_count": 31,
       "truncated_at_cap": false,
-      "total_pages": 54
+      "total_pages": 53
     },
     "193666": {
       "last_scraped_at": "2026-12-20T14:49:51.014Z",
@@ -4180,12 +4180,12 @@
     },
     "204323": {
       "last_scraped_at": "2026-12-17T18:24:10.835Z",
-      "last_status": "partial",
-      "pages_fetched": 32,
-      "spots_found": 30,
-      "error_count": 45,
+      "last_status": "in_progress",
+      "pages_fetched": 0,
+      "spots_found": 0,
+      "error_count": 0,
       "truncated_at_cap": false,
-      "total_pages": 945
+      "total_pages": 511
     },
     "204463": {
       "last_scraped_at": "2026-12-20T17:04:10.754Z",
@@ -4440,13 +4440,13 @@
       "total_pages": 9
     },
     "212105": {
-      "last_scraped_at": "2026-12-17T14:51:53.476Z",
-      "last_status": "success",
-      "pages_fetched": 169,
-      "spots_found": 169,
-      "error_count": 0,
+      "last_scraped_at": "2026-12-22T21:05:31.709Z",
+      "last_status": "partial",
+      "pages_fetched": 775,
+      "spots_found": 770,
+      "error_count": 5,
       "truncated_at_cap": false,
-      "total_pages": 771
+      "total_pages": 775
     },
     "212113": {
       "last_scraped_at": "2026-12-20T14:50:43.528Z",
@@ -5367,7 +5367,7 @@
       "total_pages": 82
     },
     "232131": {
-      "last_scraped_at": "2026-12-17T16:51:33.462Z",
+      "last_scraped_at": "2026-12-22T21:36:34.953Z",
       "last_status": "partial",
       "pages_fetched": 497,
       "spots_found": 483,
@@ -5818,12 +5818,12 @@
     },
     "242110": {
       "last_scraped_at": "2026-12-17T18:54:37.474Z",
-      "last_status": "success",
-      "pages_fetched": 441,
-      "spots_found": 441,
+      "last_status": "in_progress",
+      "pages_fetched": 0,
+      "spots_found": 0,
       "error_count": 0,
       "truncated_at_cap": false,
-      "total_pages": 1231
+      "total_pages": 147
     },
     "242128": {
       "last_scraped_at": "2026-12-17T21:42:00.004Z",
@@ -8013,7 +8013,7 @@
       "total_pages": 153
     },
     "302066": {
-      "last_scraped_at": "2026-12-17T16:36:25.284Z",
+      "last_scraped_at": "2026-12-22T21:29:36.674Z",
       "last_status": "partial",
       "pages_fetched": 418,
       "spots_found": 363,
@@ -8310,13 +8310,13 @@
       "total_pages": 793
     },
     "313645": {
-      "last_scraped_at": "2026-12-17T13:18:28.066Z",
+      "last_scraped_at": "2026-12-22T19:40:12.177Z",
       "last_status": "partial",
-      "pages_fetched": 225,
-      "spots_found": 118,
-      "error_count": 106,
+      "pages_fetched": 226,
+      "spots_found": 120,
+      "error_count": 105,
       "truncated_at_cap": false,
-      "total_pages": 225
+      "total_pages": 226
     },
     "313700": {
       "last_scraped_at": "2026-12-21T14:42:06.343Z",
@@ -8733,13 +8733,13 @@
       "total_pages": 21
     },
     "332151": {
-      "last_scraped_at": "2026-12-17T11:30:51.879Z",
-      "last_status": "in_progress",
-      "pages_fetched": 0,
-      "spots_found": 0,
-      "error_count": 0,
+      "last_scraped_at": "2026-12-22T18:56:48.278Z",
+      "last_status": "partial",
+      "pages_fetched": 298,
+      "spots_found": 296,
+      "error_count": 60,
       "truncated_at_cap": false,
-      "total_pages": 297
+      "total_pages": 356
     },
     "332160": {
       "last_scraped_at": "2026-12-21T15:05:54.503Z",
@@ -8940,13 +8940,13 @@
       "total_pages": 279
     },
     "342025": {
-      "last_scraped_at": "2026-12-17T12:07:05.729Z",
-      "last_status": "in_progress",
-      "pages_fetched": 0,
-      "spots_found": 0,
-      "error_count": 0,
+      "last_scraped_at": "2026-12-22T19:13:50.243Z",
+      "last_status": "partial",
+      "pages_fetched": 348,
+      "spots_found": 304,
+      "error_count": 44,
       "truncated_at_cap": false,
-      "total_pages": 140
+      "total_pages": 348
     },
     "342033": {
       "last_scraped_at": "2026-12-21T19:33:10.913Z",
@@ -9003,13 +9003,13 @@
       "total_pages": 16
     },
     "342106": {
-      "last_scraped_at": "2026-12-17T16:36:51.200Z",
+      "last_scraped_at": "2026-12-22T21:19:26.620Z",
       "last_status": "partial",
-      "pages_fetched": 459,
-      "spots_found": 91,
-      "error_count": 368,
+      "pages_fetched": 449,
+      "spots_found": 92,
+      "error_count": 357,
       "truncated_at_cap": false,
-      "total_pages": 459
+      "total_pages": 449
     },
     "342114": {
       "last_scraped_at": "2026-12-21T16:15:18.236Z",
@@ -9165,22 +9165,22 @@
       "total_pages": 189
     },
     "352047": {
-      "last_scraped_at": "2026-12-17T15:11:30.741Z",
+      "last_scraped_at": "2026-12-22T20:05:12.363Z",
       "last_status": "partial",
       "pages_fetched": 162,
-      "spots_found": 89,
-      "error_count": 73,
+      "spots_found": 88,
+      "error_count": 74,
       "truncated_at_cap": false,
       "total_pages": 162
     },
     "352063": {
       "last_scraped_at": "2026-12-17T18:40:26.076Z",
-      "last_status": "partial",
-      "pages_fetched": 272,
-      "spots_found": 263,
-      "error_count": 9,
+      "last_status": "in_progress",
+      "pages_fetched": 0,
+      "spots_found": 0,
+      "error_count": 0,
       "truncated_at_cap": false,
-      "total_pages": 389
+      "total_pages": 334
     },
     "352071": {
       "last_scraped_at": "2026-12-21T16:22:29.466Z",
@@ -9192,13 +9192,13 @@
       "total_pages": 29
     },
     "352080": {
-      "last_scraped_at": "2026-12-17T16:44:27.990Z",
+      "last_scraped_at": "2026-12-22T20:15:31.573Z",
       "last_status": "partial",
-      "pages_fetched": 425,
-      "spots_found": 383,
-      "error_count": 42,
+      "pages_fetched": 15,
+      "spots_found": 2,
+      "error_count": 13,
       "truncated_at_cap": false,
-      "total_pages": 425
+      "total_pages": 15
     },
     "352101": {
       "last_scraped_at": "2026-12-22T15:40:31.364Z",
@@ -9454,9 +9454,9 @@
     },
     "363880": {
       "last_scraped_at": "2026-12-17T17:17:21.762Z",
-      "last_status": "partial",
-      "pages_fetched": 353,
-      "spots_found": 337,
+      "last_status": "in_progress",
+      "pages_fetched": 339,
+      "spots_found": 323,
       "error_count": 16,
       "truncated_at_cap": false,
       "total_pages": 353
@@ -9525,13 +9525,13 @@
       "total_pages": 60
     },
     "372013": {
-      "last_scraped_at": "2026-12-17T18:51:28.386Z",
+      "last_scraped_at": "2026-12-22T21:34:52.131Z",
       "last_status": "partial",
-      "pages_fetched": 11,
-      "spots_found": 6,
+      "pages_fetched": 10,
+      "spots_found": 5,
       "error_count": 5,
       "truncated_at_cap": false,
-      "total_pages": 11
+      "total_pages": 10
     },
     "372021": {
       "last_scraped_at": "2026-12-21T20:19:02.673Z",
@@ -10101,13 +10101,13 @@
       "total_pages": 114
     },
     "394050": {
-      "last_scraped_at": "2026-12-16T19:24:09.933Z",
-      "last_status": "in_progress",
-      "pages_fetched": 0,
-      "spots_found": 0,
-      "error_count": 0,
+      "last_scraped_at": "2026-12-22T21:07:55.061Z",
+      "last_status": "partial",
+      "pages_fetched": 1588,
+      "spots_found": 1565,
+      "error_count": 27,
       "truncated_at_cap": false,
-      "total_pages": 1274
+      "total_pages": 1593
     },
     "394106": {
       "last_scraped_at": "2026-12-21T19:10:18.723Z",
@@ -10533,7 +10533,7 @@
       "total_pages": 35
     },
     "402303": {
-      "last_scraped_at": "2026-12-17T15:49:34.176Z",
+      "last_scraped_at": "2026-12-22T20:27:42.250Z",
       "last_status": "partial",
       "pages_fetched": 292,
       "spots_found": 270,
@@ -10893,13 +10893,13 @@
       "total_pages": 493
     },
     "412082": {
-      "last_scraped_at": "2026-12-17T15:25:56.903Z",
+      "last_scraped_at": "2026-12-22T20:16:14.525Z",
       "last_status": "partial",
-      "pages_fetched": 270,
-      "spots_found": 264,
-      "error_count": 6,
+      "pages_fetched": 275,
+      "spots_found": 265,
+      "error_count": 10,
       "truncated_at_cap": false,
-      "total_pages": 270
+      "total_pages": 275
     },
     "412091": {
       "last_scraped_at": "2026-12-22T16:21:37.184Z",
@@ -11019,13 +11019,13 @@
       "total_pages": 449
     },
     "422029": {
-      "last_scraped_at": "2026-12-17T16:55:45.579Z",
+      "last_scraped_at": "2026-12-22T21:28:10.291Z",
       "last_status": "partial",
-      "pages_fetched": 386,
-      "spots_found": 385,
+      "pages_fetched": 377,
+      "spots_found": 376,
       "error_count": 1,
       "truncated_at_cap": false,
-      "total_pages": 386
+      "total_pages": 377
     },
     "422037": {
       "last_scraped_at": "2026-12-17T19:47:09.779Z",
@@ -11190,13 +11190,13 @@
       "total_pages": 5
     },
     "424111": {
-      "last_scraped_at": "2026-12-17T17:37:18.053Z",
+      "last_scraped_at": "2026-12-22T21:20:23.648Z",
       "last_status": "success",
-      "pages_fetched": 121,
-      "spots_found": 121,
+      "pages_fetched": 118,
+      "spots_found": 118,
       "error_count": 0,
       "truncated_at_cap": false,
-      "total_pages": 121
+      "total_pages": 118
     },
     "431001": {
       "last_scraped_at": "2026-12-22T10:35:03.078Z",
@@ -11298,11 +11298,11 @@
       "total_pages": 84
     },
     "432083": {
-      "last_scraped_at": "2026-12-17T11:34:25.035Z",
-      "last_status": "in_progress",
-      "pages_fetched": 140,
-      "spots_found": 119,
-      "error_count": 21,
+      "last_scraped_at": "2026-12-22T18:21:16.583Z",
+      "last_status": "partial",
+      "pages_fetched": 10,
+      "spots_found": 9,
+      "error_count": 1,
       "truncated_at_cap": false,
       "total_pages": 150
     },
@@ -11478,20 +11478,20 @@
       "total_pages": 0
     },
     "434337": {
-      "last_scraped_at": "2026-12-17T13:00:39.948Z",
-      "last_status": "in_progress",
-      "pages_fetched": 0,
-      "spots_found": 0,
-      "error_count": 0,
+      "last_scraped_at": "2026-12-22T18:54:36.020Z",
+      "last_status": "partial",
+      "pages_fetched": 218,
+      "spots_found": 7,
+      "error_count": 211,
       "truncated_at_cap": false,
-      "total_pages": 33
+      "total_pages": 218
     },
     "434418": {
-      "last_scraped_at": "2026-12-17T11:00:46.722Z",
-      "last_status": "in_progress",
-      "pages_fetched": 142,
-      "spots_found": 142,
-      "error_count": 1,
+      "last_scraped_at": "2026-12-22T18:26:49.921Z",
+      "last_status": "success",
+      "pages_fetched": 76,
+      "spots_found": 76,
+      "error_count": 0,
       "truncated_at_cap": false,
       "total_pages": 219
     },
@@ -11541,13 +11541,13 @@
       "total_pages": 24
     },
     "434825": {
-      "last_scraped_at": "2026-12-17T13:06:13.204Z",
+      "last_scraped_at": "2026-12-22T18:53:59.574Z",
       "last_status": "success",
-      "pages_fetched": 184,
-      "spots_found": 184,
+      "pages_fetched": 185,
+      "spots_found": 185,
       "error_count": 0,
       "truncated_at_cap": false,
-      "total_pages": 184
+      "total_pages": 185
     },
     "434841": {
       "last_scraped_at": "2026-12-22T10:59:55.169Z",
@@ -11874,7 +11874,7 @@
       "total_pages": 42
     },
     "452084": {
-      "last_scraped_at": "2026-12-17T15:10:45.323Z",
+      "last_scraped_at": "2026-12-22T19:44:14.808Z",
       "last_status": "partial",
       "pages_fetched": 176,
       "spots_found": 166,
@@ -11928,7 +11928,7 @@
       "total_pages": 45
     },
     "454010": {
-      "last_scraped_at": "2026-12-17T13:26:15.121Z",
+      "last_scraped_at": "2026-12-22T18:50:37.595Z",
       "last_status": "partial",
       "pages_fetched": 94,
       "spots_found": 70,
@@ -11991,7 +11991,7 @@
       "total_pages": 37
     },
     "454290": {
-      "last_scraped_at": "2026-12-17T15:09:28.364Z",
+      "last_scraped_at": "2026-12-22T19:41:17.736Z",
       "last_status": "partial",
       "pages_fetched": 182,
       "spots_found": 178,
@@ -12081,11 +12081,11 @@
       "total_pages": 391
     },
     "462080": {
-      "last_scraped_at": "2026-12-17T11:58:43.377Z",
-      "last_status": "in_progress",
-      "pages_fetched": 114,
-      "spots_found": 31,
-      "error_count": 83,
+      "last_scraped_at": "2026-12-22T18:22:43.275Z",
+      "last_status": "partial",
+      "pages_fetched": 27,
+      "spots_found": 6,
+      "error_count": 21,
       "truncated_at_cap": false,
       "total_pages": 141
     },
@@ -12225,7 +12225,7 @@
       "total_pages": 46
     },
     "463043": {
-      "last_scraped_at": "2026-12-17T15:48:28.653Z",
+      "last_scraped_at": "2026-12-22T19:53:48.004Z",
       "last_status": "partial",
       "pages_fetched": 67,
       "spots_found": 66,
@@ -12306,13 +12306,13 @@
       "total_pages": 29
     },
     "465011": {
-      "last_scraped_at": "2026-12-17T13:53:05.020Z",
-      "last_status": "partial",
-      "pages_fetched": 130,
-      "spots_found": 124,
-      "error_count": 6,
+      "last_scraped_at": "2026-12-22T18:50:55.248Z",
+      "last_status": "success",
+      "pages_fetched": 28,
+      "spots_found": 28,
+      "error_count": 0,
       "truncated_at_cap": false,
-      "total_pages": 130
+      "total_pages": 28
     },
     "465020": {
       "last_scraped_at": "2026-12-22T14:54:50.864Z",
@@ -12324,13 +12324,13 @@
       "total_pages": 1
     },
     "465054": {
-      "last_scraped_at": "2026-12-17T12:33:35.448Z",
-      "last_status": "in_progress",
-      "pages_fetched": 0,
-      "spots_found": 0,
-      "error_count": 0,
+      "last_scraped_at": "2026-12-22T18:35:46.407Z",
+      "last_status": "partial",
+      "pages_fetched": 154,
+      "spots_found": 144,
+      "error_count": 10,
       "truncated_at_cap": false,
-      "total_pages": 124
+      "total_pages": 154
     },
     "465232": {
       "last_scraped_at": "2026-12-18T19:07:36.090Z",
@@ -12378,13 +12378,13 @@
       "total_pages": 62
     },
     "465305": {
-      "last_scraped_at": "2026-12-17T15:16:09.854Z",
+      "last_scraped_at": "2026-12-22T21:03:13.970Z",
       "last_status": "partial",
-      "pages_fetched": 249,
-      "spots_found": 242,
-      "error_count": 7,
+      "pages_fetched": 609,
+      "spots_found": 603,
+      "error_count": 6,
       "truncated_at_cap": false,
-      "total_pages": 249
+      "total_pages": 609
     },
     "465313": {
       "last_scraped_at": "2026-12-22T16:58:04.800Z",
@@ -12397,12 +12397,12 @@
     },
     "465321": {
       "last_scraped_at": "2026-12-17T18:37:33.511Z",
-      "last_status": "partial",
-      "pages_fetched": 238,
-      "spots_found": 228,
-      "error_count": 10,
+      "last_status": "in_progress",
+      "pages_fetched": 0,
+      "spots_found": 0,
+      "error_count": 0,
       "truncated_at_cap": false,
-      "total_pages": 255
+      "total_pages": 368
     },
     "465330": {
       "last_scraped_at": "2026-12-17T20:42:44.846Z",
@@ -12459,13 +12459,13 @@
       "total_pages": 20
     },
     "472085": {
-      "last_scraped_at": "2026-12-17T13:35:23.630Z",
+      "last_scraped_at": "2026-12-22T18:54:04.500Z",
       "last_status": "partial",
-      "pages_fetched": 97,
-      "spots_found": 34,
-      "error_count": 63,
+      "pages_fetched": 94,
+      "spots_found": 33,
+      "error_count": 61,
       "truncated_at_cap": false,
-      "total_pages": 97
+      "total_pages": 94
     },
     "472093": {
       "last_scraped_at": "2026-12-17T23:22:52.378Z",
@@ -12477,7 +12477,7 @@
       "total_pages": 135
     },
     "472107": {
-      "last_scraped_at": "2026-12-17T15:50:41.520Z",
+      "last_scraped_at": "2026-12-22T20:01:45.841Z",
       "last_status": "partial",
       "pages_fetched": 150,
       "spots_found": 141,
@@ -12612,13 +12612,13 @@
       "total_pages": 72
     },
     "473243": {
-      "last_scraped_at": "2026-12-17T12:07:38.375Z",
-      "last_status": "in_progress",
-      "pages_fetched": 0,
-      "spots_found": 0,
-      "error_count": 0,
+      "last_scraped_at": "2026-12-22T18:33:53.204Z",
+      "last_status": "partial",
+      "pages_fetched": 141,
+      "spots_found": 134,
+      "error_count": 7,
       "truncated_at_cap": false,
-      "total_pages": 119
+      "total_pages": 141
     },
     "473251": {
       "last_scraped_at": "2026-12-17T23:37:47.213Z",
@@ -12639,13 +12639,13 @@
       "total_pages": 430
     },
     "473278": {
-      "last_scraped_at": "2026-12-17T15:59:21.384Z",
+      "last_scraped_at": "2026-12-22T20:16:35.800Z",
       "last_status": "partial",
-      "pages_fetched": 171,
-      "spots_found": 169,
+      "pages_fetched": 166,
+      "spots_found": 164,
       "error_count": 2,
       "truncated_at_cap": false,
-      "total_pages": 171
+      "total_pages": 166
     },
     "473286": {
       "last_scraped_at": "2026-12-19T11:53:56.845Z",
@@ -12675,7 +12675,7 @@
       "total_pages": 25
     },
     "473502": {
-      "last_scraped_at": "2026-12-17T14:48:49.209Z",
+      "last_scraped_at": "2026-12-22T18:57:24.890Z",
       "last_status": "partial",
       "pages_fetched": 32,
       "spots_found": 31,
@@ -12711,13 +12711,13 @@
       "total_pages": 1
     },
     "473561": {
-      "last_scraped_at": "2026-12-17T14:48:49.683Z",
+      "last_scraped_at": "2026-12-22T19:21:54.577Z",
       "last_status": "success",
-      "pages_fetched": 132,
-      "spots_found": 132,
+      "pages_fetched": 172,
+      "spots_found": 172,
       "error_count": 0,
       "truncated_at_cap": false,
-      "total_pages": 171
+      "total_pages": 172
     },
     "473570": {
       "last_scraped_at": "2026-12-22T14:54:08.611Z",
@@ -12765,7 +12765,7 @@
       "total_pages": 833
     },
     "473626": {
-      "last_scraped_at": "2026-12-17T15:32:12.010Z",
+      "last_scraped_at": "2026-12-22T19:55:46.390Z",
       "last_status": "partial",
       "pages_fetched": 88,
       "spots_found": 78,
@@ -12909,10 +12909,10 @@
       "total_pages": 1738
     },
     "012068": {
-      "last_scraped_at": "2026-12-17T13:01:24.783Z",
-      "last_status": "in_progress",
-      "pages_fetched": 13,
-      "spots_found": 13,
+      "last_scraped_at": "2026-12-22T18:21:12.074Z",
+      "last_status": "success",
+      "pages_fetched": 9,
+      "spots_found": 9,
       "error_count": 0,
       "truncated_at_cap": false,
       "total_pages": 22
@@ -12936,13 +12936,13 @@
       "total_pages": 1
     },
     "012033": {
-      "last_scraped_at": "2026-12-17T17:26:50.270Z",
+      "last_scraped_at": "2026-12-22T21:10:58.561Z",
       "last_status": "partial",
-      "pages_fetched": 101,
-      "spots_found": 42,
-      "error_count": 59,
+      "pages_fetched": 102,
+      "spots_found": 40,
+      "error_count": 62,
       "truncated_at_cap": false,
-      "total_pages": 101
+      "total_pages": 102
     },
     "012041": {
       "last_scraped_at": "2026-12-17T21:21:10.189Z",
@@ -13035,13 +13035,13 @@
       "total_pages": 25
     },
     "012092": {
-      "last_scraped_at": "2026-12-17T15:50:57.762Z",
+      "last_scraped_at": "2026-12-22T19:58:38.013Z",
       "last_status": "partial",
-      "pages_fetched": 106,
-      "spots_found": 93,
+      "pages_fetched": 104,
+      "spots_found": 91,
       "error_count": 13,
       "truncated_at_cap": false,
-      "total_pages": 106
+      "total_pages": 104
     },
     "012238": {
       "last_scraped_at": "2026-12-22T14:37:31.705Z",
@@ -13089,13 +13089,13 @@
       "total_pages": 13
     },
     "012190": {
-      "last_scraped_at": "2026-12-17T15:09:24.244Z",
+      "last_scraped_at": "2026-12-22T19:21:58.737Z",
       "last_status": "partial",
-      "pages_fetched": 69,
-      "spots_found": 69,
+      "pages_fetched": 68,
+      "spots_found": 68,
       "error_count": 8,
       "truncated_at_cap": false,
-      "total_pages": 77
+      "total_pages": 76
     },
     "012319": {
       "last_scraped_at": "2026-12-22T14:50:30.505Z",
@@ -13143,7 +13143,7 @@
       "total_pages": 54
     },
     "013030": {
-      "last_scraped_at": "2026-12-17T16:47:07.100Z",
+      "last_scraped_at": "2026-12-22T20:32:35.926Z",
       "last_status": "partial",
       "pages_fetched": 129,
       "spots_found": 125,
@@ -13161,7 +13161,7 @@
       "total_pages": 571
     },
     "012289": {
-      "last_scraped_at": "2026-12-17T16:55:17.968Z",
+      "last_scraped_at": "2026-12-22T20:28:36.025Z",
       "last_status": "partial",
       "pages_fetched": 66,
       "spots_found": 43,
@@ -13170,13 +13170,13 @@
       "total_pages": 66
     },
     "012301": {
-      "last_scraped_at": "2026-12-17T18:19:45.551Z",
+      "last_scraped_at": "2026-12-22T21:21:57.674Z",
       "last_status": "partial",
-      "pages_fetched": 22,
-      "spots_found": 16,
-      "error_count": 6,
+      "pages_fetched": 75,
+      "spots_found": 43,
+      "error_count": 32,
       "truncated_at_cap": false,
-      "total_pages": 76
+      "total_pages": 75
     },
     "012335": {
       "last_scraped_at": "2026-12-18T20:56:20.078Z",
@@ -13206,22 +13206,22 @@
       "total_pages": 994
     },
     "012360": {
-      "last_scraped_at": "2026-12-17T13:38:15.243Z",
+      "last_scraped_at": "2026-12-22T18:46:14.883Z",
       "last_status": "partial",
-      "pages_fetched": 28,
+      "pages_fetched": 29,
       "spots_found": 15,
-      "error_count": 13,
+      "error_count": 14,
       "truncated_at_cap": false,
-      "total_pages": 28
+      "total_pages": 29
     },
     "012351": {
-      "last_scraped_at": "2026-12-17T14:56:00.728Z",
+      "last_scraped_at": "2026-12-22T19:11:39.378Z",
       "last_status": "partial",
-      "pages_fetched": 80,
-      "spots_found": 79,
+      "pages_fetched": 71,
+      "spots_found": 70,
       "error_count": 1,
       "truncated_at_cap": false,
-      "total_pages": 80
+      "total_pages": 71
     },
     "013463": {
       "last_scraped_at": "2026-12-22T16:25:06.906Z",
@@ -13269,7 +13269,7 @@
       "total_pages": 202
     },
     "013340": {
-      "last_scraped_at": "2026-12-17T16:56:13.452Z",
+      "last_scraped_at": "2026-12-22T20:43:10.688Z",
       "last_status": "partial",
       "pages_fetched": 90,
       "spots_found": 86,
@@ -13377,11 +13377,11 @@
       "total_pages": 35
     },
     "013927": {
-      "last_scraped_at": "2026-12-17T13:00:28.004Z",
-      "last_status": "in_progress",
-      "pages_fetched": 17,
+      "last_scraped_at": "2026-12-22T18:21:56.345Z",
+      "last_status": "failed",
+      "pages_fetched": 18,
       "spots_found": 0,
-      "error_count": 17,
+      "error_count": 18,
       "truncated_at_cap": false,
       "total_pages": 35
     },
@@ -13413,7 +13413,7 @@
       "total_pages": 271
     },
     "013960": {
-      "last_scraped_at": "2026-12-17T16:04:28.233Z",
+      "last_scraped_at": "2026-12-22T19:58:00.282Z",
       "last_status": "partial",
       "pages_fetched": 77,
       "spots_found": 76,
@@ -13431,7 +13431,7 @@
       "total_pages": 3
     },
     "013986": {
-      "last_scraped_at": "2026-12-17T18:39:15.669Z",
+      "last_scraped_at": "2026-12-22T21:42:49.283Z",
       "last_status": "partial",
       "pages_fetched": 119,
       "spots_found": 107,
@@ -13449,7 +13449,7 @@
       "total_pages": 22
     },
     "014001": {
-      "last_scraped_at": "2026-12-17T17:11:26.165Z",
+      "last_scraped_at": "2026-12-22T20:56:25.108Z",
       "last_status": "partial",
       "pages_fetched": 88,
       "spots_found": 87,
@@ -13458,7 +13458,7 @@
       "total_pages": 88
     },
     "014010": {
-      "last_scraped_at": "2026-12-17T15:02:27.756Z",
+      "last_scraped_at": "2026-12-22T19:14:53.236Z",
       "last_status": "partial",
       "pages_fetched": 64,
       "spots_found": 64,
@@ -13476,7 +13476,7 @@
       "total_pages": 251
     },
     "014036": {
-      "last_scraped_at": "2026-12-17T13:18:12.840Z",
+      "last_scraped_at": "2026-12-22T18:37:00.431Z",
       "last_status": "partial",
       "pages_fetched": 45,
       "spots_found": 38,
@@ -13503,7 +13503,7 @@
       "total_pages": 279
     },
     "014061": {
-      "last_scraped_at": "2026-12-17T13:08:32.061Z",
+      "last_scraped_at": "2026-12-22T18:30:01.344Z",
       "last_status": "success",
       "pages_fetched": 40,
       "spots_found": 40,
@@ -13530,13 +13530,13 @@
       "total_pages": 225
     },
     "014095": {
-      "last_scraped_at": "2026-12-17T15:16:52.362Z",
+      "last_scraped_at": "2026-12-22T19:35:29.604Z",
       "last_status": "partial",
-      "pages_fetched": 66,
-      "spots_found": 40,
-      "error_count": 27,
+      "pages_fetched": 26,
+      "spots_found": 25,
+      "error_count": 2,
       "truncated_at_cap": false,
-      "total_pages": 67
+      "total_pages": 27
     },
     "014231": {
       "last_scraped_at": "2026-12-22T16:06:30.816Z",
@@ -13557,16 +13557,16 @@
       "total_pages": 28
     },
     "014257": {
-      "last_scraped_at": "2026-12-17T13:13:23.543Z",
+      "last_scraped_at": "2026-12-22T18:30:33.850Z",
       "last_status": "partial",
-      "pages_fetched": 42,
-      "spots_found": 39,
+      "pages_fetched": 41,
+      "spots_found": 38,
       "error_count": 3,
       "truncated_at_cap": false,
-      "total_pages": 42
+      "total_pages": 41
     },
     "014273": {
-      "last_scraped_at": "2026-12-17T13:08:23.066Z",
+      "last_scraped_at": "2026-12-22T18:27:42.300Z",
       "last_status": "partial",
       "pages_fetched": 30,
       "spots_found": 26,
@@ -13576,21 +13576,21 @@
     },
     "014281": {
       "last_scraped_at": "2026-12-17T19:09:36.081Z",
-      "last_status": "partial",
-      "pages_fetched": 77,
-      "spots_found": 76,
-      "error_count": 1,
+      "last_status": "in_progress",
+      "pages_fetched": 0,
+      "spots_found": 0,
+      "error_count": 0,
       "truncated_at_cap": false,
-      "total_pages": 77
+      "total_pages": 60
     },
     "014290": {
-      "last_scraped_at": "2026-12-17T14:47:20.000Z",
+      "last_scraped_at": "2026-12-22T19:01:29.944Z",
       "last_status": "partial",
-      "pages_fetched": 114,
-      "spots_found": 98,
-      "error_count": 16,
+      "pages_fetched": 39,
+      "spots_found": 8,
+      "error_count": 31,
       "truncated_at_cap": false,
-      "total_pages": 158
+      "total_pages": 39
     },
     "014303": {
       "last_scraped_at": "2026-12-22T16:23:00.609Z",
@@ -13620,7 +13620,7 @@
       "total_pages": 191
     },
     "014338": {
-      "last_scraped_at": "2026-12-17T13:16:18.511Z",
+      "last_scraped_at": "2026-12-22T18:32:18.605Z",
       "last_status": "partial",
       "pages_fetched": 41,
       "spots_found": 28,
@@ -13629,13 +13629,13 @@
       "total_pages": 41
     },
     "014346": {
-      "last_scraped_at": "2026-12-17T15:06:08.461Z",
+      "last_scraped_at": "2026-12-22T19:14:36.430Z",
       "last_status": "partial",
-      "pages_fetched": 57,
-      "spots_found": 56,
+      "pages_fetched": 59,
+      "spots_found": 58,
       "error_count": 1,
       "truncated_at_cap": false,
-      "total_pages": 57
+      "total_pages": 59
     },
     "014362": {
       "last_scraped_at": "2026-12-22T17:01:15.463Z",
@@ -13647,13 +13647,13 @@
       "total_pages": 12
     },
     "014371": {
-      "last_scraped_at": "2026-12-17T13:24:45.418Z",
+      "last_scraped_at": "2026-12-22T18:40:29.248Z",
       "last_status": "partial",
-      "pages_fetched": 54,
-      "spots_found": 49,
-      "error_count": 5,
+      "pages_fetched": 50,
+      "spots_found": 48,
+      "error_count": 2,
       "truncated_at_cap": false,
-      "total_pages": 54
+      "total_pages": 50
     },
     "014389": {
       "last_scraped_at": "2026-12-22T17:35:46.535Z",
@@ -13674,13 +13674,13 @@
       "total_pages": 14
     },
     "014532": {
-      "last_scraped_at": "2026-12-17T14:52:23.513Z",
+      "last_scraped_at": "2026-12-22T19:09:36.053Z",
       "last_status": "partial",
-      "pages_fetched": 40,
+      "pages_fetched": 39,
       "spots_found": 2,
-      "error_count": 38,
+      "error_count": 37,
       "truncated_at_cap": false,
-      "total_pages": 40
+      "total_pages": 39
     },
     "014541": {
       "last_scraped_at": "2026-12-22T17:00:31.554Z",
@@ -13710,7 +13710,7 @@
       "total_pages": 11
     },
     "014575": {
-      "last_scraped_at": "2026-12-17T13:32:39.581Z",
+      "last_scraped_at": "2026-12-22T18:41:19.102Z",
       "last_status": "partial",
       "pages_fetched": 10,
       "spots_found": 2,
@@ -13728,7 +13728,7 @@
       "total_pages": 0
     },
     "014591": {
-      "last_scraped_at": "2026-12-17T15:19:56.804Z",
+      "last_scraped_at": "2026-12-22T19:29:38.318Z",
       "last_status": "partial",
       "pages_fetched": 33,
       "spots_found": 32,
@@ -13774,10 +13774,10 @@
     },
     "014648": {
       "last_scraped_at": "2026-12-17T18:56:21.707Z",
-      "last_status": "partial",
-      "pages_fetched": 105,
-      "spots_found": 50,
-      "error_count": 55,
+      "last_status": "in_progress",
+      "pages_fetched": 7,
+      "spots_found": 6,
+      "error_count": 1,
       "truncated_at_cap": false,
       "total_pages": 105
     },
@@ -13791,22 +13791,22 @@
       "total_pages": 8
     },
     "014681": {
-      "last_scraped_at": "2026-12-17T16:52:53.416Z",
-      "last_status": "failed",
-      "pages_fetched": 9,
-      "spots_found": 0,
-      "error_count": 9,
+      "last_scraped_at": "2026-12-22T20:34:01.429Z",
+      "last_status": "partial",
+      "pages_fetched": 123,
+      "spots_found": 57,
+      "error_count": 66,
       "truncated_at_cap": false,
-      "total_pages": 9
+      "total_pages": 123
     },
     "014699": {
-      "last_scraped_at": "2026-12-17T18:20:36.195Z",
-      "last_status": "success",
-      "pages_fetched": 32,
-      "spots_found": 32,
-      "error_count": 0,
+      "last_scraped_at": "2026-12-22T21:28:52.629Z",
+      "last_status": "partial",
+      "pages_fetched": 132,
+      "spots_found": 121,
+      "error_count": 11,
       "truncated_at_cap": false,
-      "total_pages": 131
+      "total_pages": 132
     },
     "014702": {
       "last_scraped_at": "2026-12-22T17:02:25.349Z",
@@ -13818,13 +13818,13 @@
       "total_pages": 13
     },
     "014711": {
-      "last_scraped_at": "2026-12-17T15:06:17.532Z",
+      "last_scraped_at": "2026-12-22T19:19:33.986Z",
       "last_status": "partial",
-      "pages_fetched": 63,
-      "spots_found": 45,
+      "pages_fetched": 64,
+      "spots_found": 46,
       "error_count": 18,
       "truncated_at_cap": false,
-      "total_pages": 63
+      "total_pages": 64
     },
     "014729": {
       "last_scraped_at": "2026-12-22T17:03:37.909Z",
@@ -13845,7 +13845,7 @@
       "total_pages": 162
     },
     "014826": {
-      "last_scraped_at": "2026-12-17T17:10:09.427Z",
+      "last_scraped_at": "2026-12-22T20:51:05.390Z",
       "last_status": "success",
       "pages_fetched": 2,
       "spots_found": 2,
@@ -13872,7 +13872,7 @@
       "total_pages": 298
     },
     "014851": {
-      "last_scraped_at": "2026-12-17T16:54:02.839Z",
+      "last_scraped_at": "2026-12-22T20:22:27.321Z",
       "last_status": "success",
       "pages_fetched": 34,
       "spots_found": 34,
@@ -13890,13 +13890,13 @@
       "total_pages": 22
     },
     "014877": {
-      "last_scraped_at": "2026-12-17T13:36:50.086Z",
+      "last_scraped_at": "2026-12-22T18:51:16.997Z",
       "last_status": "success",
-      "pages_fetched": 65,
-      "spots_found": 65,
+      "pages_fetched": 64,
+      "spots_found": 64,
       "error_count": 0,
       "truncated_at_cap": false,
-      "total_pages": 65
+      "total_pages": 64
     },
     "015113": {
       "last_scraped_at": "2026-12-19T17:14:41.597Z",
@@ -13908,13 +13908,13 @@
       "total_pages": 360
     },
     "015121": {
-      "last_scraped_at": "2026-12-17T15:27:36.581Z",
+      "last_scraped_at": "2026-12-22T19:40:38.789Z",
       "last_status": "success",
-      "pages_fetched": 63,
-      "spots_found": 63,
+      "pages_fetched": 60,
+      "spots_found": 60,
       "error_count": 0,
       "truncated_at_cap": false,
-      "total_pages": 63
+      "total_pages": 60
     },
     "015130": {
       "last_scraped_at": "2026-12-22T17:02:03.844Z",
@@ -13953,7 +13953,7 @@
       "total_pages": 215
     },
     "015181": {
-      "last_scraped_at": "2026-12-17T13:29:07.794Z",
+      "last_scraped_at": "2026-12-22T18:45:15.334Z",
       "last_status": "partial",
       "pages_fetched": 14,
       "spots_found": 12,
@@ -13980,7 +13980,7 @@
       "total_pages": 11
     },
     "015431": {
-      "last_scraped_at": "2026-12-17T16:03:39.678Z",
+      "last_scraped_at": "2026-12-22T19:56:49.282Z",
       "last_status": "partial",
       "pages_fetched": 78,
       "spots_found": 59,
@@ -13989,7 +13989,7 @@
       "total_pages": 78
     },
     "015440": {
-      "last_scraped_at": "2026-12-17T14:50:50.707Z",
+      "last_scraped_at": "2026-12-22T19:01:10.483Z",
       "last_status": "partial",
       "pages_fetched": 36,
       "spots_found": 32,
@@ -13998,7 +13998,7 @@
       "total_pages": 36
     },
     "015458": {
-      "last_scraped_at": "2026-12-17T13:49:46.493Z",
+      "last_scraped_at": "2026-12-22T18:49:25.512Z",
       "last_status": "success",
       "pages_fetched": 2,
       "spots_found": 2,
@@ -14007,7 +14007,7 @@
       "total_pages": 2
     },
     "015466": {
-      "last_scraped_at": "2026-12-17T17:20:41.750Z",
+      "last_scraped_at": "2026-12-22T21:03:03.366Z",
       "last_status": "partial",
       "pages_fetched": 82,
       "spots_found": 71,
@@ -14034,7 +14034,7 @@
       "total_pages": 1
     },
     "015504": {
-      "last_scraped_at": "2026-12-17T15:06:55.684Z",
+      "last_scraped_at": "2026-12-22T19:07:22.737Z",
       "last_status": "failed",
       "pages_fetched": 0,
       "spots_found": 0,
@@ -14043,7 +14043,7 @@
       "total_pages": 0
     },
     "015521": {
-      "last_scraped_at": "2026-12-17T13:05:23.018Z",
+      "last_scraped_at": "2026-12-22T18:24:22.659Z",
       "last_status": "partial",
       "pages_fetched": 16,
       "spots_found": 15,
@@ -14052,7 +14052,7 @@
       "total_pages": 16
     },
     "015555": {
-      "last_scraped_at": "2026-12-17T14:43:44.641Z",
+      "last_scraped_at": "2026-12-22T18:55:27.750Z",
       "last_status": "success",
       "pages_fetched": 1,
       "spots_found": 1,
@@ -14061,7 +14061,7 @@
       "total_pages": 1
     },
     "015598": {
-      "last_scraped_at": "2026-12-17T15:24:24.770Z",
+      "last_scraped_at": "2026-12-22T19:33:52.982Z",
       "last_status": "partial",
       "pages_fetched": 7,
       "spots_found": 6,
@@ -14079,7 +14079,7 @@
       "total_pages": 139
     },
     "015610": {
-      "last_scraped_at": "2026-12-17T14:54:39.767Z",
+      "last_scraped_at": "2026-12-22T19:01:17.884Z",
       "last_status": "partial",
       "pages_fetched": 25,
       "spots_found": 2,
@@ -14088,7 +14088,7 @@
       "total_pages": 25
     },
     "015628": {
-      "last_scraped_at": "2026-12-17T17:02:38.683Z",
+      "last_scraped_at": "2026-12-22T20:40:43.680Z",
       "last_status": "partial",
       "pages_fetched": 61,
       "spots_found": 25,
@@ -14097,7 +14097,7 @@
       "total_pages": 61
     },
     "015636": {
-      "last_scraped_at": "2026-12-17T14:45:04.246Z",
+      "last_scraped_at": "2026-12-22T18:55:07.846Z",
       "last_status": "partial",
       "pages_fetched": 21,
       "spots_found": 17,
@@ -14106,7 +14106,7 @@
       "total_pages": 21
     },
     "015644": {
-      "last_scraped_at": "2026-12-17T14:40:55.084Z",
+      "last_scraped_at": "2026-12-22T18:50:59.020Z",
       "last_status": "partial",
       "pages_fetched": 17,
       "spots_found": 14,
@@ -14142,7 +14142,7 @@
       "total_pages": 2006
     },
     "015814": {
-      "last_scraped_at": "2026-12-17T14:50:20.856Z",
+      "last_scraped_at": "2026-12-22T18:59:16.132Z",
       "last_status": "partial",
       "pages_fetched": 25,
       "spots_found": 9,
@@ -14160,22 +14160,22 @@
       "total_pages": 357
     },
     "015857": {
-      "last_scraped_at": "2026-12-17T17:15:39.038Z",
+      "last_scraped_at": "2026-12-22T20:58:13.746Z",
       "last_status": "partial",
-      "pages_fetched": 63,
-      "spots_found": 60,
+      "pages_fetched": 64,
+      "spots_found": 61,
       "error_count": 3,
       "truncated_at_cap": false,
-      "total_pages": 63
+      "total_pages": 64
     },
     "015865": {
-      "last_scraped_at": "2026-12-17T14:55:26.883Z",
+      "last_scraped_at": "2026-12-22T19:02:06.895Z",
       "last_status": "success",
-      "pages_fetched": 21,
-      "spots_found": 21,
+      "pages_fetched": 18,
+      "spots_found": 18,
       "error_count": 0,
       "truncated_at_cap": false,
-      "total_pages": 21
+      "total_pages": 18
     },
     "016012": {
       "last_scraped_at": "2026-12-17T21:13:27.680Z",
@@ -14196,16 +14196,16 @@
       "total_pages": 162
     },
     "016047": {
-      "last_scraped_at": "2026-12-17T14:42:23.787Z",
+      "last_scraped_at": "2026-12-22T18:52:30.573Z",
       "last_status": "partial",
-      "pages_fetched": 18,
+      "pages_fetched": 17,
       "spots_found": 13,
-      "error_count": 5,
+      "error_count": 4,
       "truncated_at_cap": false,
-      "total_pages": 18
+      "total_pages": 17
     },
     "016071": {
-      "last_scraped_at": "2026-12-17T13:30:08.162Z",
+      "last_scraped_at": "2026-12-22T18:34:53.988Z",
       "last_status": "failed",
       "pages_fetched": 0,
       "spots_found": 0,
@@ -14214,7 +14214,7 @@
       "total_pages": 0
     },
     "016080": {
-      "last_scraped_at": "2026-12-17T13:33:48.646Z",
+      "last_scraped_at": "2026-12-22T18:39:21.937Z",
       "last_status": "partial",
       "pages_fetched": 12,
       "spots_found": 10,
@@ -14223,7 +14223,7 @@
       "total_pages": 12
     },
     "016098": {
-      "last_scraped_at": "2026-12-17T15:23:15.440Z",
+      "last_scraped_at": "2026-12-22T19:32:54.798Z",
       "last_status": "partial",
       "pages_fetched": 35,
       "spots_found": 26,
@@ -14259,7 +14259,7 @@
       "total_pages": 415
     },
     "016331": {
-      "last_scraped_at": "2026-12-17T16:08:13.193Z",
+      "last_scraped_at": "2026-12-22T20:01:08.581Z",
       "last_status": "partial",
       "pages_fetched": 37,
       "spots_found": 37,
@@ -14268,22 +14268,22 @@
       "total_pages": 38
     },
     "016349": {
-      "last_scraped_at": "2026-12-17T16:39:23.120Z",
+      "last_scraped_at": "2026-12-22T20:09:17.590Z",
       "last_status": "success",
-      "pages_fetched": 20,
-      "spots_found": 20,
+      "pages_fetched": 23,
+      "spots_found": 23,
       "error_count": 0,
       "truncated_at_cap": false,
-      "total_pages": 20
+      "total_pages": 23
     },
     "016357": {
-      "last_scraped_at": "2026-12-17T16:16:53.373Z",
+      "last_scraped_at": "2026-12-22T20:05:19.595Z",
       "last_status": "partial",
-      "pages_fetched": 46,
-      "spots_found": 43,
+      "pages_fetched": 45,
+      "spots_found": 42,
       "error_count": 3,
       "truncated_at_cap": false,
-      "total_pages": 46
+      "total_pages": 45
     },
     "016365": {
       "last_scraped_at": "2026-12-18T13:36:24.212Z",
@@ -14295,16 +14295,16 @@
       "total_pages": 142
     },
     "016373": {
-      "last_scraped_at": "2026-12-17T13:01:45.871Z",
-      "last_status": "in_progress",
-      "pages_fetched": 0,
-      "spots_found": 0,
+      "last_scraped_at": "2026-12-22T18:20:41.685Z",
+      "last_status": "success",
+      "pages_fetched": 1,
+      "spots_found": 1,
       "error_count": 0,
       "truncated_at_cap": false,
-      "total_pages": 0
+      "total_pages": 1
     },
     "016381": {
-      "last_scraped_at": "2026-12-17T14:57:01.260Z",
+      "last_scraped_at": "2026-12-22T19:05:26.672Z",
       "last_status": "partial",
       "pages_fetched": 31,
       "spots_found": 30,
@@ -14349,7 +14349,7 @@
       "total_pages": 209
     },
     "016446": {
-      "last_scraped_at": "2026-12-17T15:14:53.673Z",
+      "last_scraped_at": "2026-12-22T19:23:07.148Z",
       "last_status": "partial",
       "pages_fetched": 30,
       "spots_found": 20,
@@ -14358,7 +14358,7 @@
       "total_pages": 30
     },
     "016454": {
-      "last_scraped_at": "2026-12-17T15:14:29.954Z",
+      "last_scraped_at": "2026-12-22T19:22:26.449Z",
       "last_status": "partial",
       "pages_fetched": 38,
       "spots_found": 34,
@@ -14367,7 +14367,7 @@
       "total_pages": 38
     },
     "016462": {
-      "last_scraped_at": "2026-12-17T18:37:26.891Z",
+      "last_scraped_at": "2026-12-22T21:33:12.260Z",
       "last_status": "success",
       "pages_fetched": 3,
       "spots_found": 2,
@@ -14385,13 +14385,13 @@
       "total_pages": 212
     },
     "016489": {
-      "last_scraped_at": "2026-12-17T16:13:34.764Z",
+      "last_scraped_at": "2026-12-22T20:04:45.387Z",
       "last_status": "success",
-      "pages_fetched": 44,
-      "spots_found": 44,
+      "pages_fetched": 43,
+      "spots_found": 43,
       "error_count": 0,
       "truncated_at_cap": false,
-      "total_pages": 44
+      "total_pages": 43
     },
     "016497": {
       "last_scraped_at": "2026-12-17T23:53:13.981Z",
@@ -14421,7 +14421,7 @@
       "total_pages": 73
     },
     "016632": {
-      "last_scraped_at": "2026-12-17T16:54:33.375Z",
+      "last_scraped_at": "2026-12-22T20:26:20.353Z",
       "last_status": "partial",
       "pages_fetched": 55,
       "spots_found": 54,
@@ -14430,7 +14430,7 @@
       "total_pages": 55
     },
     "016641": {
-      "last_scraped_at": "2026-12-17T18:32:56.156Z",
+      "last_scraped_at": "2026-12-22T21:31:50.984Z",
       "last_status": "partial",
       "pages_fetched": 113,
       "spots_found": 112,
@@ -14439,16 +14439,16 @@
       "total_pages": 113
     },
     "016659": {
-      "last_scraped_at": "2026-12-17T13:41:40.283Z",
+      "last_scraped_at": "2026-12-22T18:44:28.951Z",
       "last_status": "success",
-      "pages_fetched": 15,
-      "spots_found": 15,
+      "pages_fetched": 14,
+      "spots_found": 14,
       "error_count": 0,
       "truncated_at_cap": false,
-      "total_pages": 15
+      "total_pages": 14
     },
     "016675": {
-      "last_scraped_at": "2026-12-17T16:43:17.859Z",
+      "last_scraped_at": "2026-12-22T20:11:39.579Z",
       "last_status": "partial",
       "pages_fetched": 28,
       "spots_found": 11,
@@ -14457,7 +14457,7 @@
       "total_pages": 28
     },
     "016683": {
-      "last_scraped_at": "2026-12-17T15:07:52.776Z",
+      "last_scraped_at": "2026-12-22T19:10:11.748Z",
       "last_status": "partial",
       "pages_fetched": 20,
       "spots_found": 14,
@@ -14493,7 +14493,7 @@
       "total_pages": 285
     },
     "016942": {
-      "last_scraped_at": "2026-12-17T18:41:36.463Z",
+      "last_scraped_at": "2026-12-22T21:43:18.669Z",
       "last_status": "partial",
       "pages_fetched": 120,
       "spots_found": 116,
@@ -14502,13 +14502,13 @@
       "total_pages": 120
     },
     "022012": {
-      "last_scraped_at": "2026-12-17T18:54:06.695Z",
+      "last_scraped_at": "2026-12-22T21:47:47.303Z",
       "last_status": "failed",
-      "pages_fetched": 76,
+      "pages_fetched": 77,
       "spots_found": 0,
-      "error_count": 76,
+      "error_count": 77,
       "truncated_at_cap": false,
-      "total_pages": 76
+      "total_pages": 77
     },
     "022021": {
       "last_scraped_at": "2026-12-18T21:09:32.418Z",
@@ -14520,20 +14520,20 @@
       "total_pages": 445
     },
     "022039": {
-      "last_scraped_at": "2026-12-17T17:07:13.374Z",
+      "last_scraped_at": "2026-12-22T20:46:56.768Z",
       "last_status": "partial",
-      "pages_fetched": 70,
-      "spots_found": 69,
+      "pages_fetched": 69,
+      "spots_found": 68,
       "error_count": 1,
       "truncated_at_cap": false,
-      "total_pages": 70
+      "total_pages": 69
     },
     "022047": {
       "last_scraped_at": "2026-12-17T18:54:05.717Z",
-      "last_status": "partial",
-      "pages_fetched": 90,
-      "spots_found": 84,
-      "error_count": 6,
+      "last_status": "in_progress",
+      "pages_fetched": 43,
+      "spots_found": 40,
+      "error_count": 3,
       "truncated_at_cap": false,
       "total_pages": 90
     },
@@ -14547,7 +14547,7 @@
       "total_pages": 275
     },
     "022063": {
-      "last_scraped_at": "2026-12-17T14:59:12.293Z",
+      "last_scraped_at": "2026-12-22T19:04:58.813Z",
       "last_status": "failed",
       "pages_fetched": 1,
       "spots_found": 0,
@@ -14556,7 +14556,7 @@
       "total_pages": 1
     },
     "022071": {
-      "last_scraped_at": "2026-12-17T14:54:41.062Z",
+      "last_scraped_at": "2026-12-22T19:01:08.502Z",
       "last_status": "failed",
       "pages_fetched": 0,
       "spots_found": 0,
@@ -14575,12 +14575,12 @@
     },
     "022098": {
       "last_scraped_at": "2026-12-17T19:12:27.135Z",
-      "last_status": "partial",
-      "pages_fetched": 89,
-      "spots_found": 76,
-      "error_count": 13,
+      "last_status": "in_progress",
+      "pages_fetched": 0,
+      "spots_found": 0,
+      "error_count": 0,
       "truncated_at_cap": false,
-      "total_pages": 89
+      "total_pages": 0
     },
     "022101": {
       "last_scraped_at": "2026-12-18T14:57:23.717Z",
@@ -14619,7 +14619,7 @@
       "total_pages": 1
     },
     "023078": {
-      "last_scraped_at": "2026-12-17T14:40:33.449Z",
+      "last_scraped_at": "2026-12-22T18:48:01.368Z",
       "last_status": "failed",
       "pages_fetched": 1,
       "spots_found": 0,
@@ -14629,15 +14629,15 @@
     },
     "023213": {
       "last_scraped_at": "2026-12-17T18:54:07.437Z",
-      "last_status": "partial",
-      "pages_fetched": 96,
-      "spots_found": 84,
-      "error_count": 21,
+      "last_status": "in_progress",
+      "pages_fetched": 52,
+      "spots_found": 42,
+      "error_count": 19,
       "truncated_at_cap": false,
       "total_pages": 105
     },
     "023230": {
-      "last_scraped_at": "2026-12-17T15:03:16.782Z",
+      "last_scraped_at": "2026-12-22T19:05:10.226Z",
       "last_status": "partial",
       "pages_fetched": 16,
       "spots_found": 9,
@@ -14646,7 +14646,7 @@
       "total_pages": 16
     },
     "023434": {
-      "last_scraped_at": "2026-12-17T14:50:15.909Z",
+      "last_scraped_at": "2026-12-22T18:55:26.410Z",
       "last_status": "partial",
       "pages_fetched": 12,
       "spots_found": 11,
@@ -14655,7 +14655,7 @@
       "total_pages": 12
     },
     "023612": {
-      "last_scraped_at": "2026-12-17T17:28:20.038Z",
+      "last_scraped_at": "2026-12-22T21:12:02.980Z",
       "last_status": "success",
       "pages_fetched": 98,
       "spots_found": 98,
@@ -14664,7 +14664,7 @@
       "total_pages": 98
     },
     "023621": {
-      "last_scraped_at": "2026-12-17T15:16:05.904Z",
+      "last_scraped_at": "2026-12-22T19:23:07.027Z",
       "last_status": "success",
       "pages_fetched": 1,
       "spots_found": 1,
@@ -14701,21 +14701,21 @@
     },
     "023876": {
       "last_scraped_at": "2026-12-17T19:07:00.997Z",
-      "last_status": "partial",
-      "pages_fetched": 62,
-      "spots_found": 53,
-      "error_count": 9,
-      "truncated_at_cap": false,
-      "total_pages": 62
-    },
-    "024015": {
-      "last_scraped_at": "2026-12-17T18:42:16.039Z",
-      "last_status": "failed",
+      "last_status": "in_progress",
       "pages_fetched": 0,
       "spots_found": 0,
       "error_count": 0,
       "truncated_at_cap": false,
-      "total_pages": 0
+      "total_pages": 55
+    },
+    "024015": {
+      "last_scraped_at": "2026-12-22T21:39:34.682Z",
+      "last_status": "partial",
+      "pages_fetched": 98,
+      "spots_found": 85,
+      "error_count": 13,
+      "truncated_at_cap": false,
+      "total_pages": 98
     },
     "024023": {
       "last_scraped_at": "2026-12-17T21:11:02.668Z",
@@ -14727,7 +14727,7 @@
       "total_pages": 199
     },
     "024058": {
-      "last_scraped_at": "2026-12-17T14:59:36.477Z",
+      "last_scraped_at": "2026-12-22T19:03:45.885Z",
       "last_status": "partial",
       "pages_fetched": 10,
       "spots_found": 6,
@@ -14736,7 +14736,7 @@
       "total_pages": 10
     },
     "024066": {
-      "last_scraped_at": "2026-12-17T15:21:07.924Z",
+      "last_scraped_at": "2026-12-22T19:27:22.806Z",
       "last_status": "failed",
       "pages_fetched": 0,
       "spots_found": 0,
@@ -14754,7 +14754,7 @@
       "total_pages": 77
     },
     "024112": {
-      "last_scraped_at": "2026-12-17T14:54:38.927Z",
+      "last_scraped_at": "2026-12-22T18:57:41.609Z",
       "last_status": "failed",
       "pages_fetched": 0,
       "spots_found": 0,
@@ -14763,13 +14763,13 @@
       "total_pages": 8
     },
     "024121": {
-      "last_scraped_at": "2026-12-17T16:43:10.563Z",
+      "last_scraped_at": "2026-12-22T20:11:20.681Z",
       "last_status": "partial",
-      "pages_fetched": 34,
-      "spots_found": 5,
+      "pages_fetched": 33,
+      "spots_found": 4,
       "error_count": 29,
       "truncated_at_cap": false,
-      "total_pages": 34
+      "total_pages": 33
     },
     "024236": {
       "last_scraped_at": "2026-12-17T20:14:52.119Z",
@@ -14781,7 +14781,7 @@
       "total_pages": 101
     },
     "024244": {
-      "last_scraped_at": "2026-12-17T15:16:58.721Z",
+      "last_scraped_at": "2026-12-22T19:25:29.849Z",
       "last_status": "partial",
       "pages_fetched": 19,
       "spots_found": 1,
@@ -14790,7 +14790,7 @@
       "total_pages": 19
     },
     "024252": {
-      "last_scraped_at": "2026-12-17T15:18:20.410Z",
+      "last_scraped_at": "2026-12-22T19:25:49.392Z",
       "last_status": "success",
       "pages_fetched": 17,
       "spots_found": 17,
@@ -14808,7 +14808,7 @@
       "total_pages": 154
     },
     "024414": {
-      "last_scraped_at": "2026-12-17T18:30:56.238Z",
+      "last_scraped_at": "2026-12-22T21:21:27.580Z",
       "last_status": "partial",
       "pages_fetched": 54,
       "spots_found": 52,
@@ -14817,7 +14817,7 @@
       "total_pages": 54
     },
     "024422": {
-      "last_scraped_at": "2026-12-17T15:13:23.532Z",
+      "last_scraped_at": "2026-12-22T19:17:45.799Z",
       "last_status": "partial",
       "pages_fetched": 17,
       "spots_found": 16,
@@ -14826,7 +14826,7 @@
       "total_pages": 17
     },
     "024431": {
-      "last_scraped_at": "2026-12-17T15:18:53.895Z",
+      "last_scraped_at": "2026-12-22T19:26:26.922Z",
       "last_status": "failed",
       "pages_fetched": 0,
       "spots_found": 0,
@@ -14835,25 +14835,25 @@
       "total_pages": 17
     },
     "024457": {
-      "last_scraped_at": "2026-12-17T17:08:54.566Z",
+      "last_scraped_at": "2026-12-22T20:48:10.015Z",
       "last_status": "partial",
-      "pages_fetched": 57,
-      "spots_found": 56,
+      "pages_fetched": 60,
+      "spots_found": 59,
       "error_count": 4,
       "truncated_at_cap": false,
-      "total_pages": 60
+      "total_pages": 63
     },
     "024465": {
-      "last_scraped_at": "2026-12-17T18:48:19.204Z",
+      "last_scraped_at": "2026-12-22T21:39:28.784Z",
       "last_status": "failed",
       "pages_fetched": 0,
       "spots_found": 0,
-      "error_count": 54,
+      "error_count": 52,
       "truncated_at_cap": false,
-      "total_pages": 54
+      "total_pages": 52
     },
     "024503": {
-      "last_scraped_at": "2026-12-17T15:22:31.588Z",
+      "last_scraped_at": "2026-12-22T19:29:41.674Z",
       "last_status": "success",
       "pages_fetched": 14,
       "spots_found": 14,
@@ -14880,7 +14880,7 @@
       "total_pages": 78
     },
     "032034": {
-      "last_scraped_at": "2026-12-17T18:55:47.817Z",
+      "last_scraped_at": "2026-12-22T21:44:26.271Z",
       "last_status": "partial",
       "pages_fetched": 40,
       "spots_found": 37,
@@ -14889,16 +14889,16 @@
       "total_pages": 40
     },
     "032051": {
-      "last_scraped_at": "2026-12-17T17:05:50.401Z",
+      "last_scraped_at": "2026-12-22T20:49:48.660Z",
       "last_status": "success",
-      "pages_fetched": 14,
-      "spots_found": 14,
+      "pages_fetched": 97,
+      "spots_found": 97,
       "error_count": 0,
       "truncated_at_cap": false,
-      "total_pages": 14
+      "total_pages": 97
     },
     "032069": {
-      "last_scraped_at": "2026-12-17T15:13:26.153Z",
+      "last_scraped_at": "2026-12-22T19:17:01.906Z",
       "last_status": "failed",
       "pages_fetched": 0,
       "spots_found": 0,
@@ -14907,7 +14907,7 @@
       "total_pages": 0
     },
     "032077": {
-      "last_scraped_at": "2026-12-17T16:23:49.647Z",
+      "last_scraped_at": "2026-12-22T20:02:51.318Z",
       "last_status": "failed",
       "pages_fetched": 0,
       "spots_found": 0,
@@ -14916,7 +14916,7 @@
       "total_pages": 0
     },
     "032085": {
-      "last_scraped_at": "2026-12-17T15:08:48.177Z",
+      "last_scraped_at": "2026-12-22T19:08:18.130Z",
       "last_status": "failed",
       "pages_fetched": 0,
       "spots_found": 0,
@@ -14934,7 +14934,7 @@
       "total_pages": 38
     },
     "032107": {
-      "last_scraped_at": "2026-12-17T18:28:46.852Z",
+      "last_scraped_at": "2026-12-22T21:12:30.779Z",
       "last_status": "partial",
       "pages_fetched": 22,
       "spots_found": 19,
@@ -14952,7 +14952,7 @@
       "total_pages": 775
     },
     "032131": {
-      "last_scraped_at": "2026-12-17T18:24:31.136Z",
+      "last_scraped_at": "2026-12-22T21:10:55.299Z",
       "last_status": "partial",
       "pages_fetched": 23,
       "spots_found": 22,
@@ -14961,13 +14961,13 @@
       "total_pages": 23
     },
     "032140": {
-      "last_scraped_at": "2026-12-17T17:18:43.586Z",
-      "last_status": "success",
-      "pages_fetched": 28,
-      "spots_found": 28,
-      "error_count": 0,
+      "last_scraped_at": "2026-12-22T20:52:53.138Z",
+      "last_status": "partial",
+      "pages_fetched": 26,
+      "spots_found": 25,
+      "error_count": 1,
       "truncated_at_cap": false,
-      "total_pages": 28
+      "total_pages": 26
     },
     "032158": {
       "last_scraped_at": "2026-12-17T19:48:05.259Z",
@@ -14988,16 +14988,16 @@
       "total_pages": 190
     },
     "033014": {
-      "last_scraped_at": "2026-12-17T18:48:41.881Z",
+      "last_scraped_at": "2026-12-22T21:36:12.347Z",
       "last_status": "partial",
-      "pages_fetched": 37,
-      "spots_found": 23,
+      "pages_fetched": 34,
+      "spots_found": 20,
       "error_count": 14,
       "truncated_at_cap": false,
-      "total_pages": 37
+      "total_pages": 34
     },
     "033022": {
-      "last_scraped_at": "2026-12-17T15:10:19.687Z",
+      "last_scraped_at": "2026-12-22T19:11:07.222Z",
       "last_status": "failed",
       "pages_fetched": 0,
       "spots_found": 0,
@@ -15006,7 +15006,7 @@
       "total_pages": 0
     },
     "033031": {
-      "last_scraped_at": "2026-12-17T16:27:32.598Z",
+      "last_scraped_at": "2026-12-22T20:04:31.862Z",
       "last_status": "partial",
       "pages_fetched": 14,
       "spots_found": 11,
@@ -15015,13 +15015,13 @@
       "total_pages": 14
     },
     "033219": {
-      "last_scraped_at": "2026-12-17T16:35:06.933Z",
+      "last_scraped_at": "2026-12-22T20:03:04.601Z",
       "last_status": "partial",
-      "pages_fetched": 39,
-      "spots_found": 14,
-      "error_count": 25,
+      "pages_fetched": 2,
+      "spots_found": 1,
+      "error_count": 1,
       "truncated_at_cap": false,
-      "total_pages": 39
+      "total_pages": 2
     },
     "033227": {
       "last_scraped_at": "2026-12-18T19:04:26.716Z",
@@ -15070,10 +15070,10 @@
     },
     "034614": {
       "last_scraped_at": "2026-12-17T19:06:54.377Z",
-      "last_status": "partial",
-      "pages_fetched": 44,
-      "spots_found": 7,
-      "error_count": 37,
+      "last_status": "in_progress",
+      "pages_fetched": 34,
+      "spots_found": 2,
+      "error_count": 32,
       "truncated_at_cap": false,
       "total_pages": 44
     },
@@ -15087,7 +15087,7 @@
       "total_pages": 280
     },
     "034835": {
-      "last_scraped_at": "2026-12-17T17:35:45.424Z",
+      "last_scraped_at": "2026-12-22T21:05:40.476Z",
       "last_status": "partial",
       "pages_fetched": 36,
       "spots_found": 33,
@@ -15105,7 +15105,7 @@
       "total_pages": 28
     },
     "034851": {
-      "last_scraped_at": "2026-12-17T17:09:43.611Z",
+      "last_scraped_at": "2026-12-22T20:37:06.682Z",
       "last_status": "success",
       "pages_fetched": 5,
       "spots_found": 5,
@@ -15132,7 +15132,7 @@
       "total_pages": 174
     },
     "035068": {
-      "last_scraped_at": "2026-12-17T17:21:29.269Z",
+      "last_scraped_at": "2026-12-22T20:52:33.963Z",
       "last_status": "partial",
       "pages_fetched": 2,
       "spots_found": 1,
@@ -15141,7 +15141,7 @@
       "total_pages": 2
     },
     "035076": {
-      "last_scraped_at": "2026-12-17T16:20:54.017Z",
+      "last_scraped_at": "2026-12-22T20:00:43.243Z",
       "last_status": "success",
       "pages_fetched": 7,
       "spots_found": 7,
@@ -15213,7 +15213,7 @@
       "total_pages": 97
     },
     "042021": {
-      "last_scraped_at": "2026-12-17T17:02:29.409Z",
+      "last_scraped_at": "2026-12-22T20:34:36.390Z",
       "last_status": "partial",
       "pages_fetched": 30,
       "spots_found": 20,
@@ -15240,7 +15240,7 @@
       "total_pages": 889
     },
     "042064": {
-      "last_scraped_at": "2026-12-17T17:30:35.779Z",
+      "last_scraped_at": "2026-12-22T20:59:25.852Z",
       "last_status": "partial",
       "pages_fetched": 21,
       "spots_found": 1,
@@ -15258,25 +15258,25 @@
       "total_pages": 50
     },
     "042081": {
-      "last_scraped_at": "2026-12-17T17:32:01.221Z",
+      "last_scraped_at": "2026-12-22T21:01:46.361Z",
       "last_status": "failed",
-      "pages_fetched": 24,
+      "pages_fetched": 25,
       "spots_found": 0,
-      "error_count": 24,
+      "error_count": 25,
       "truncated_at_cap": false,
-      "total_pages": 24
+      "total_pages": 25
     },
     "042099": {
-      "last_scraped_at": "2026-12-17T18:19:45.466Z",
+      "last_scraped_at": "2026-12-22T21:10:52.278Z",
       "last_status": "partial",
-      "pages_fetched": 22,
-      "spots_found": 19,
-      "error_count": 3,
+      "pages_fetched": 49,
+      "spots_found": 35,
+      "error_count": 14,
       "truncated_at_cap": false,
       "total_pages": 49
     },
     "042111": {
-      "last_scraped_at": "2026-12-17T16:00:47.021Z",
+      "last_scraped_at": "2026-12-22T19:42:43.354Z",
       "last_status": "partial",
       "pages_fetched": 3,
       "spots_found": 1,
@@ -15294,13 +15294,13 @@
       "total_pages": 75
     },
     "042137": {
-      "last_scraped_at": "2026-12-17T18:31:42.344Z",
+      "last_scraped_at": "2026-12-22T21:13:40.999Z",
       "last_status": "failed",
-      "pages_fetched": 12,
+      "pages_fetched": 11,
       "spots_found": 0,
-      "error_count": 12,
+      "error_count": 11,
       "truncated_at_cap": false,
-      "total_pages": 12
+      "total_pages": 11
     },
     "042145": {
       "last_scraped_at": "2026-12-18T19:29:32.033Z",
@@ -15312,16 +15312,16 @@
       "total_pages": 106
     },
     "042153": {
-      "last_scraped_at": "2026-12-17T18:47:51.856Z",
+      "last_scraped_at": "2026-12-22T21:33:56.386Z",
       "last_status": "partial",
-      "pages_fetched": 28,
-      "spots_found": 24,
+      "pages_fetched": 29,
+      "spots_found": 25,
       "error_count": 4,
       "truncated_at_cap": false,
-      "total_pages": 28
+      "total_pages": 29
     },
     "042161": {
-      "last_scraped_at": "2026-12-17T16:56:29.155Z",
+      "last_scraped_at": "2026-12-22T20:29:38.385Z",
       "last_status": "success",
       "pages_fetched": 1,
       "spots_found": 1,
@@ -15348,7 +15348,7 @@
       "total_pages": 56
     },
     "043214": {
-      "last_scraped_at": "2026-12-17T18:58:20.157Z",
+      "last_scraped_at": "2026-12-22T21:49:35.150Z",
       "last_status": "success",
       "pages_fetched": 54,
       "spots_found": 54,
@@ -15366,7 +15366,7 @@
       "total_pages": 107
     },
     "043231": {
-      "last_scraped_at": "2026-12-17T16:18:48.839Z",
+      "last_scraped_at": "2026-12-22T19:59:55.481Z",
       "last_status": "failed",
       "pages_fetched": 0,
       "spots_found": 0,
@@ -15375,7 +15375,7 @@
       "total_pages": 6
     },
     "043249": {
-      "last_scraped_at": "2026-12-17T18:35:57.656Z",
+      "last_scraped_at": "2026-12-22T21:17:56.461Z",
       "last_status": "partial",
       "pages_fetched": 20,
       "spots_found": 6,
@@ -15384,7 +15384,7 @@
       "total_pages": 20
     },
     "043419": {
-      "last_scraped_at": "2026-12-17T17:23:44.704Z",
+      "last_scraped_at": "2026-12-22T20:53:26.067Z",
       "last_status": "success",
       "pages_fetched": 8,
       "spots_found": 8,
@@ -15411,7 +15411,7 @@
       "total_pages": 57
     },
     "044016": {
-      "last_scraped_at": "2026-12-17T17:13:19.621Z",
+      "last_scraped_at": "2026-12-22T20:46:20.986Z",
       "last_status": "partial",
       "pages_fetched": 13,
       "spots_found": 10,
@@ -15420,7 +15420,7 @@
       "total_pages": 13
     },
     "044041": {
-      "last_scraped_at": "2026-12-17T18:34:51.553Z",
+      "last_scraped_at": "2026-12-22T21:16:26.409Z",
       "last_status": "partial",
       "pages_fetched": 17,
       "spots_found": 14,
@@ -15429,7 +15429,7 @@
       "total_pages": 17
     },
     "044067": {
-      "last_scraped_at": "2026-12-17T18:20:20.758Z",
+      "last_scraped_at": "2026-12-22T21:06:09.653Z",
       "last_status": "success",
       "pages_fetched": 12,
       "spots_found": 12,
@@ -15456,7 +15456,7 @@
       "total_pages": 32
     },
     "044245": {
-      "last_scraped_at": "2026-12-17T17:26:05.556Z",
+      "last_scraped_at": "2026-12-22T20:54:54.721Z",
       "last_status": "partial",
       "pages_fetched": 8,
       "spots_found": 3,
@@ -16995,11 +16995,11 @@
       "total_pages": 95
     },
     "092029": {
-      "last_scraped_at": "2026-12-17T00:36:32.781Z",
-      "last_status": "in_progress",
-      "pages_fetched": 311,
-      "spots_found": 220,
-      "error_count": 141,
+      "last_scraped_at": "2026-12-22T18:41:13.911Z",
+      "last_status": "partial",
+      "pages_fetched": 164,
+      "spots_found": 160,
+      "error_count": 90,
       "truncated_at_cap": false,
       "total_pages": 611
     },
@@ -17217,8 +17217,8 @@
     "triggered_at": null
   },
   "coverage": {
-    "last_check_at": "2026-12-22T17:49:52.338Z",
-    "max_age_days": 5.9,
+    "last_check_at": "2026-12-22T22:03:52.690Z",
+    "max_age_days": 5.4,
     "count_over_sla": 0,
     "never_scraped": 0
   }
