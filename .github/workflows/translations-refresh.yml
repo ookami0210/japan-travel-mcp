@@ -1,7 +1,17 @@
-# Translations refresh — incremental 17-language names + descriptions.
+# Translations refresh: incremental 17-language names, plus descriptions on
+# manual dispatch only.
+#
+# Principle: only the names pass runs automatically. Names are where a model
+# answering in another language goes wrong on its own (readings, romanisation,
+# official English names), so a stored, glossary-grounded name pair has real
+# value. Descriptions are prose that any LLM client can translate from the
+# Japanese source at answer time, so translating the whole corpus ahead of
+# time adds cost without changing what the end user gets. The descriptions
+# pass therefore runs only when someone dispatches it with passes=both or
+# passes=descriptions.
 #
 # Fires after a wd-foundation run completes (that's when new Wikidata
-# attractions — and therefore new entities needing translation — land), on
+# attractions, and therefore new entities needing translation, land), on
 # its own monthly schedule, or on demand. Both passes are incremental: they
 # translate only entities that are new, whose source content changed, or
 # whose stored output is missing a language. The bulk of the corpus is
@@ -15,8 +25,8 @@
 # The cron is the floor: even if the upstream workflow never completes, the
 # translations move once a month.
 #
-# Pass order: names first (descriptions consume multilingual_complete.jsonl),
-# then descriptions.
+# Pass order on a manual run with both passes: names first (descriptions
+# consume multilingual_complete.jsonl), then descriptions.
 #
 # Design: docs/automation/AUTOMATION_DESIGN.md
 # Concurrency: own group `translations`.
@@ -41,11 +51,11 @@ on:
         required: false
         default: "0"
       passes:
-        description: "Which passes to run: both, names or descriptions. Scheduled and upstream-triggered runs always run both."
+        description: "Which passes to run: names, both or descriptions. Scheduled and upstream-triggered runs run names only."
         required: false
-        default: "both"
+        default: "names"
         type: choice
-        options: [both, names, descriptions]
+        options: [names, both, descriptions]
       names_guard_max:
         description: "Raise the names spend guard for this run only (blank = default 1000). Set it to the planned count once that spend is approved."
         required: false
@@ -101,18 +111,22 @@ jobs:
       - name: Incremental 17-language names (errors isolated)
         # translate_multilingual only sends AI requests for languages still
         # missing per entity (most are filled free from Wikipedia sitelinks),
-        # so it is already incremental on cost. A names-pass outage must not
-        # block the descriptions pass, which can still repair existing names.
+        # so it is already incremental on cost. On a manual run with both
+        # passes, a names-pass outage must not block the descriptions pass,
+        # which can still repair existing names. Otherwise names is the only
+        # pass, so its failure fails the run.
         env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
           AI_LIMIT: ${{ github.event.inputs.ai_limit }}
           NAMES_SPEND_GUARD_MAX: ${{ github.event.inputs.names_guard_max }}
         if: github.event.inputs.passes != 'descriptions'
-        continue-on-error: true
+        continue-on-error: ${{ github.event.inputs.passes == 'both' }}
         run: npx tsx scrapers/translate/translate_multilingual.ts
 
-      - name: Incremental 17-language descriptions
-        if: github.event.inputs.passes != 'names'
+      - name: Incremental 17-language descriptions (manual dispatch only)
+        if: |
+          github.event_name == 'workflow_dispatch' &&
+          (github.event.inputs.passes == 'both' || github.event.inputs.passes == 'descriptions')
         env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
           FULL_RETRANSLATE: ${{ github.event.inputs.full_retranslate }}

@@ -45,7 +45,7 @@ until they reach `active`.
 | **WD-FOUNDATION + GLOSSARY + WIKIPEDIA-SUMMARY** | `wd-foundation.yml` (matrix) | monthly (2nd of month) 05:00 JST | 30–180 min per matrix leg | #1–4, #15–22, #24, #25, #29–38 |
 | **EMBEDDINGS rebuild** | `embeddings-rebuild.yml` (`workflow_run` + weekly cron) | on successful `wd-foundation.yml`, plus weekly (Mon 06:00 JST) | minutes (incremental; 4–5 h for a full pass) | n/a (consumes upstream) |
 | **BURST** (re-scrape) | `burst-scrape.yml` (manual + PR-label) | on demand | 4–12 h (6-batch matrix) | #23 (all munis) |
-| **TRANSLATIONS** (names + descriptions) | `translations-refresh.yml` (`workflow_run` on `wd-foundation` + monthly cron on the 6th JST + manual) | monthly (after wd-foundation, cron as floor) | minutes (incremental delta) | — (17-lang names + descriptions for new/changed entities) |
+| **TRANSLATIONS** (names; descriptions manual only) | `translations-refresh.yml` (`workflow_run` on `wd-foundation` + monthly cron on the 6th JST + manual) | monthly (after wd-foundation, cron as floor) | minutes (incremental delta) | — (17-lang names for new/changed entities; descriptions only on manual dispatch) |
 | **TRANSLATE** (legacy EN names) | `translate.yml` (manual) | as needed | <30 min (submit; Anthropic Batch is async) | — (fills missing EN attraction names) |
 
 > SEASONAL (#P9) and EVENTS (#P4/#P10/#P14) channels remain unscheduled — their
@@ -241,7 +241,16 @@ Unchanged from v1 design. Manual `workflow_dispatch` (with `mode=shallow|full`,
 `parallelism=1..6`, `resume_from_hf=false|true`) or PR-label `burst-required`.
 6-batch matrix; shares `concurrency: scrape` so it cannot overlap with steady.
 
-### `translations-refresh.yml` — incremental names + descriptions (after WD-FOUNDATION)
+### `translations-refresh.yml` — incremental names (after WD-FOUNDATION); descriptions on demand
+
+**Principle**: only names are translated automatically. A model answering in
+another language gets names wrong on its own (readings, romanisation, official
+English names), so stored, glossary-grounded name pairs add real value.
+Descriptions are prose that the LLM client can translate from the Japanese
+source at answer time, so pre-translating the whole corpus adds recurring
+Batch API spend without changing what the end user receives. The descriptions
+pass runs only on a manual dispatch with `passes=both` or `passes=descriptions`;
+scheduled and upstream-triggered runs never start it.
 
 **Trigger**: `workflow_run` on any completed `wd-foundation` run (new Wikidata
 attractions are the source of new translatable entities), a monthly cron on the
@@ -253,7 +262,8 @@ timing out.
 
 **Steps**: prefetch the glossary/style inputs + attractions corpus + the
 existing translation outputs from HF; run `translate_multilingual.ts` (17-lang
-names) then `translate_descriptions.ts` (17-lang descriptions); push the updated
+names), then `translate_descriptions.ts` (17-lang descriptions) on a manual run
+that asks for it; push the updated
 `translations/` back to HF.
 
 **Incremental**: descriptions are selected by a stored content hash — only new
